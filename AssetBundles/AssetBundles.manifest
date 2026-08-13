@@ -1,0 +1,7 @@
+ManifestFileVersion: 0
+CRC: 366424524
+AssetBundleManifest:
+  AssetBundleInfos:
+    Info_0:
+      Name: eldenui
+      Dependencies: {}
