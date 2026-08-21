@@ -12,6 +12,7 @@
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
+    <LangVersion>8.0</LangVersion>
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
   </PropertyGroup>
@@ -38,6 +39,9 @@
     </Reference>
     <Reference Include="assembly_guiutils">
       <HintPath>Libs\assembly_guiutils.dll</HintPath>
+    </Reference>
+    <Reference Include="assembly_utils">
+      <HintPath>Libs\assembly_utils.dll</HintPath>
     </Reference>
     <Reference Include="assembly_valheim">
       <HintPath>Libs\assembly_valheim.dll</HintPath>
@@ -100,10 +104,17 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AnchorPoints.cs" />
+    <Compile Include="AssetEntry.cs" />
+    <Compile Include="Attributes\OnActiveBossChangedAttribute.cs" />
+    <Compile Include="Attributes\OnAwakeAttribute.cs" />
+    <Compile Include="Attributes\OnSceneChangedAttribute.cs" />
     <Compile Include="Bridges\SceneBridge.cs" />
     <Compile Include="Bridges\UIBridge.cs" />
     <Compile Include="ConsoleCommands.cs" />
-    <Compile Include="GameObjectExtensions.cs" />
+    <Compile Include="Extensions\GameObjectExtensions.cs" />
+    <Compile Include="Extensions\UIElementExtensions.cs" />
+    <Content Include=".gitignore" />
+    <Compile Include="Managers\AssetManager.cs" />
     <Compile Include="Managers\LogManager.cs" />
     <Compile Include="Bridges\TerminalBridge.cs" />
     <Compile Include="GuardianType.cs" />
@@ -111,17 +122,26 @@
     <Compile Include="EldenUI_Plugin.cs" />
     <Compile Include="Managers\ConfigurationManager.cs" />
     <Compile Include="GuardianPowerElement.cs" />
-    <Compile Include="Managers\ManagerBase.cs" />
     <Compile Include="Managers\SceneManager.cs" />
     <Compile Include="Managers\UIManager.cs" />
+    <Compile Include="Attributes\OnUpdateAttribute.cs" />
     <Compile Include="PlayerResourceBarList.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ResourceBar.cs" />
     <Compile Include="SceneNames.cs" />
+    <Compile Include="Templates\GUIElement.cs" />
+    <Compile Include="Templates\XMLReader.cs" />
+    <Compile Include="UI\BossBarUIElement.cs" />
     <Compile Include="UI\EmptyUIElement.cs" />
     <Compile Include="UI\ImageType.cs" />
     <Compile Include="UI\ImageUIElement.cs" />
+    <Compile Include="UI\MainMenu.cs" />
+    <Compile Include="UI\MaskUIElement.cs" />
+    <Compile Include="UI\ResourceBarUIElement.cs" />
+    <Compile Include="UI\TextUIElement.cs" />
     <Compile Include="UI\UIElement.cs" />
+    <Compile Include="UI\UIFactory.cs" />
+    <EmbeddedResource Include="Templates\MainMenu.xml" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="AssetBundles\eldenui" />

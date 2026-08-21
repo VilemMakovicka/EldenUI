@@ -1,0 +1,12 @@
+﻿<container>
+  <text>Lorem Ipsum</text>
+  <text>Text test</text>
+  <image source="logo.png"/>
+  <container>
+    <container>
+      <container>
+        <text>{player.health}</text>
+      </container>
+    </container>
+  </container>
+</container>

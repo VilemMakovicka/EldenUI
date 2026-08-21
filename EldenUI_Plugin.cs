@@ -24,6 +24,9 @@ namespace EldenUI
         private static List<MethodInfo> s_awakeMethods;
         private static List<MethodInfo> s_bossChangeMethods;
 
+        public static event System.Action OnAwake;
+        public static event System.Action OnUpdate;
+
         private void Awake() {
             LogManager.Initialize(Logger);
 
@@ -51,8 +54,18 @@ namespace EldenUI
                 method.Invoke(null, null);
         }
 
+        public static void SubscribeUpdate(System.Action listener) {
+            OnUpdate += listener;
+        }
+
+        public static void UnsubscribeUpdate(System.Action listener) {
+            OnUpdate += listener;
+        }
+
         Character lastFrameBoss;
         private void Update() {
+            OnUpdate?.Invoke();
+
             foreach (var method in s_updateMethods) {
                 method.Invoke(null, null);
             }
@@ -75,21 +88,19 @@ namespace EldenUI
 
         [OnActiveBossChanged]
         private static void bossUIUpdate(Character boss) {
-            if (boss == null) {
-                return;
-            }
+            if (boss == null) return;
             UIFactory.CreateBossBar(out BossBarUIElement asfhsdnglnsgjnlkdjn, boss.GetHoverName(), () => boss.GetHealthPercentage());
         }
 
         [OnSceneChanged]
         private static void AlterMainMenuGUI(Scene scene) {
-            if(scene.name != SceneNames.MainMenu) {
-                return;
-            }
-            MainMenu.Create();
+            if(scene.name != SceneNames.MainMenu) return;
+
+            Templates.TemplateManager.TemplateToNodeTree("Templates.MainMenu.xml").Build();
+            //Templates.TemplateManager.ExistingNodeTrees["Templates.MainMenu.xml"].Destroy();
             UIManager.DisableVanillaHUD();
 
-            GameObject MenuElement = UIManager.GetRootObject();
+            /*GameObject MenuElement = UIManager.GetRootObject();
             GameObject MenuListElement = GameObject.Find("MenuList");
             GameObject LogoElement = GameObject.Find("LOGO");
 
@@ -99,7 +110,7 @@ namespace EldenUI
             versionText.fontSize = 16;
             versionText.text = Regex.Replace(versionText.text, @"^\w+\s([\d\.]+).*$", "Ver. $1");
             versionText.color = ConfigurationManager.Entries.UnimportantTextColor.Value;
-
+            
             //Menu and logo altering
             GameObject CenterElementsRoot = new GameObject("Center elements");
             CenterElementsRoot.transform.SetParent(MenuElement.transform);
@@ -125,7 +136,7 @@ namespace EldenUI
             MenuListElementRectTransform.anchorMin = new Vector2(0.5f, 1.0f);
             MenuListElementRectTransform.anchorMax = new Vector2(0.5f, 1.0f);
             MenuListElementRectTransform.pivot = new Vector2(0.5f, 1.0f);
-            MenuListElementRectTransform.localPosition = Vector2.zero;
+            MenuListElementRectTransform.localPosition = Vector2.zero;*/
         }
 
         [OnSceneChanged]

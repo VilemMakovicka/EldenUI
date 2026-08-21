@@ -6,7 +6,7 @@ namespace EldenUI.Bridges {
         public static List<GameObject> FetchVanillaUIObjects() {
             List<GameObject> vanillaUIObjects = new List<GameObject>();
 
-            switch (SceneBridge.GetCurrentSceneName()) {
+            switch (SceneBridge.CurrentSceneName) {
                 case SceneNames.MainMenu:
                     vanillaUIObjects.Add(GameObject.Find("Canvas Changelog"));
                     vanillaUIObjects.Add(GameObject.Find("TopRight"));
@@ -25,7 +25,7 @@ namespace EldenUI.Bridges {
         }
 
         public static GameObject GetRootGameObject() {
-            switch (SceneBridge.GetCurrentSceneName()) {
+            switch (SceneBridge.CurrentSceneName) {
                 case SceneNames.MainMenu:
                     return GameObject.Find("Menu");
                 case SceneNames.Game:

@@ -1,6 +1,9 @@
 ﻿using System.Collections.Generic;
 
 namespace EldenUI.Bridges {
+    /// <summary>
+    /// This class acts as a bridge between the mod and all the player variables like health, stamina, eitr etc...
+    /// </summary>
     public static class PlayerBridge {
         /// <returns>Player's player component</returns>
         public static Player GetPlayer() {
@@ -8,26 +11,44 @@ namespace EldenUI.Bridges {
         }
         /// <returns>Player's maximum eitr amount</returns>
         public static float GetMaxEitr() {
+            if (GetPlayer() == null || SceneBridge.CurrentSceneType != SceneType.Game) {
+                return 0;
+            }
             return GetPlayer().GetMaxEitr();
         }
         /// <returns>Player's current eitr amount</returns>
         public static float GetEitr() {
+            if (GetPlayer() == null || SceneBridge.CurrentSceneType != SceneType.Game) {
+                return 0;
+            }
             return GetPlayer().GetEitr();
         }
         /// <returns>Player's maximum health amount</returns>
         public static float GetMaxHealth() {
+            if (GetPlayer() == null || SceneBridge.CurrentSceneType != SceneType.Game) {
+                return 0;
+            }
             return GetPlayer().GetMaxHealth();
         }
-        /// <returns>Player's maximum health amount</returns>
+        /// <returns>Player's health amount</returns>
         public static float GetHealth() {
+            if(GetPlayer() == null || SceneBridge.CurrentSceneType != SceneType.Game) {
+                return 0;
+            }
             return GetPlayer().GetHealth();
         }
         /// <returns>Player's maximum health amount</returns>
         public static float GetMaxStamina() {
+            if (GetPlayer() == null || SceneBridge.CurrentSceneType != SceneType.Game) {
+                return 0;
+            }
             return GetPlayer().GetMaxStamina();
         }
         /// <returns>Player's maximum health amount</returns>
         public static float GetStamina() {
+            if (GetPlayer() == null || SceneBridge.CurrentSceneType != SceneType.Game) {
+                return 0;
+            }
             return GetPlayer().GetStamina();
         }
         /// <returns>Player's player status effects</returns>
@@ -42,21 +63,21 @@ namespace EldenUI.Bridges {
         public static GuardianType GetGuardianType() {
             switch(GetGuardianPowerName()) {
                 case "GP_Eikthyr":
-                    return EldenUI.GuardianType.Eikthyr;
+                    return GuardianType.Eikthyr;
                 case "GP_TheElder":
-                    return EldenUI.GuardianType.Elder;
+                    return GuardianType.Elder;
                 case "GP_Bonemass":
-                    return EldenUI.GuardianType.Bonemass;
+                    return GuardianType.Bonemass;
                 case "GP_Moder":
-                    return EldenUI.GuardianType.Moder;
+                    return GuardianType.Moder;
                 case "GP_Yagluth":
-                    return EldenUI.GuardianType.Yagluth;
+                    return GuardianType.Yagluth;
                 case "GP_Queen":
-                    return EldenUI.GuardianType.Queen;
+                    return GuardianType.Queen;
                 case "GP_Fader":
-                    return EldenUI.GuardianType.Fader;
+                    return GuardianType.Fader;
                 default:
-                    return EldenUI.GuardianType.None;
+                    return GuardianType.None;
             };
         }
     }

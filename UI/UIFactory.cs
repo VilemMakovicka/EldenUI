@@ -7,7 +7,6 @@ namespace EldenUI.UI {
     public static class UIFactory {
         public static ImageUIElement CreateImage(out ImageUIElement element, Sprite sprite, ImageType type, Vector2 anchorMin, Vector2 anchorMax) {
             GameObject obj = new GameObject("Image");
-            LogManager.LogWarning("Creating an image...");
             obj.transform.SetParent(UIManager.GetRootObject().transform);
 
             element = obj.AddComponent<ImageUIElement>();
@@ -22,10 +21,30 @@ namespace EldenUI.UI {
         }
 
         public static ImageUIElement CreateImage(Sprite sprite, Vector2 anchorMin, Vector2 anchorMax, Vector2 position, Vector2 size, ImageType type) {
-            var img = CreateImage(out var doomed, sprite, type, anchorMin, anchorMax);
-            img.Position = position;
-            img.Size = size;
-            return img;
+            GameObject obj = new GameObject("Image");
+            obj.transform.SetParent(UIManager.GetRootObject().transform);
+
+            var element = obj.AddComponent<ImageUIElement>();
+            element.Initialize(sprite, sprite.rect.size, type, anchorMin, anchorMax);
+            element.transform.anchoredPosition = Vector2.zero;
+
+            element.Position = position;
+            element.Size = size;
+            return element;
+        }
+
+        public static ImageUIElement CreateImage(Sprite sprite, Vector2 anchorMin, Vector2 anchorMax, Vector2 pivot, Vector2 position, Vector2 size, ImageType type) {
+            GameObject obj = new GameObject("Image");
+            obj.transform.SetParent(UIManager.GetRootObject().transform);
+
+            var element = obj.AddComponent<ImageUIElement>();
+            element.Initialize(sprite, sprite.rect.size, type, anchorMin, anchorMax);
+            element.transform.anchoredPosition = Vector2.zero;
+
+            element.Position = position;
+            element.Size = size;
+            element.Pivot = pivot;
+            return element;
         }
 
         public static ResourceBarUIElement CreateResourceBar(out ResourceBarUIElement element, Func<Color> resourceColorGetter, Func<float> resourceAmountGetter, Func<float> maximumAmountGetter, Func<float> sizePer100Getter) {
@@ -45,7 +64,6 @@ namespace EldenUI.UI {
 
         public static EmptyUIElement CreateEmptyElement(out EmptyUIElement element) {
             GameObject obj = new GameObject("Empty");
-            LogManager.LogWarning("Creating an empty element...");
             obj.transform.SetParent(UIManager.GetRootObject().transform);
 
             element = obj.AddComponent<EmptyUIElement>();

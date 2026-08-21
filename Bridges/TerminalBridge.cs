@@ -12,6 +12,7 @@ namespace EldenUI.Bridges {
                     args.Context.AddString("-List of available commands-");
                     args.Context.AddString("eldenui reload - Re-reads the enitre EldenUI's config file.");
                     args.Context.AddString("eldenui enable/disable - enables or disables EldenUI's effects on the user interface.");
+                    args.Context.AddString("eldenui variables - lists all variables availbale to the plugin's XML engine.");
                     args.Context.AddString("-End of list-");
                     return;
                 }
@@ -28,6 +29,12 @@ namespace EldenUI.Bridges {
                     case "disable":
                         UIManager.EnableVanillaHUD();
                         args.Context.AddString("EldenUI disabled.");
+                        return;
+                    case "variables":
+                        LogManager.LogWarning("Available XML variables:");
+                        foreach (var v in Templates.TemplateVariables.Variables) {
+                            args.Context.AddString("\"" + v.Key + "\": " + v.Value.ToString());
+                        }
                         return;
                     default:
                         args.Context.AddString("EldenUI error: Incorrect syntax!");

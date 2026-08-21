@@ -2,14 +2,19 @@
 
 namespace EldenUI.Bridges {
     class SceneBridge {
-        public static string GetCurrentSceneName() {
-            try {
-                return UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
-            }
-            catch {
-                LogManager.LogError("Could not get current scene's name!");
-                return null;
-            }
-        }
+        public static string CurrentSceneName => UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+        public static SceneType CurrentSceneType => CurrentSceneName switch {
+            "start" => SceneType.MainMenu,
+            "loading" => SceneType.Loading,
+            "main" => SceneType.Game,
+            _ => SceneType.Null
+        };
+    }
+
+    public enum SceneType {
+        MainMenu,
+        Loading,
+        Game,
+        Null
     }
 }
