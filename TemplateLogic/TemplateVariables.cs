@@ -1,0 +1,97 @@
+﻿using System.Collections.Generic;
+using EldenUI.Attributes;
+using EldenUI.Bridges;
+
+namespace EldenUI.Templates {
+    public static class TemplateVariables {
+        public static Dictionary<string, object> Variables { get; private set; } = new Dictionary<string, object>();
+
+        [OnUpdate]
+        private static void OnUpdate() {
+            Variables["player.health"] = PlayerBridge.GetHealth();
+            Variables["player.stamina"] = PlayerBridge.GetStamina();
+            Variables["player.eitr"] = PlayerBridge.GetEitr();
+            Variables["player.inventory.contents"] = PlayerBridge.GetInventoryContents();
+
+            Variables["game.logo"] = Managers.AssetManager.Assets.Logo.Value;
+            Variables["game.version"] = "ver. 0.221.12";
+
+            //Generic Sprite
+            Variables["assets.GS_Background"] = Managers.AssetManager.Assets.GS_Background.Value;
+
+            //Header Sprite
+            Variables["assets.HS_Bag"] = Managers.AssetManager.Assets.HS_Bag.Value;
+            Variables["assets.HS_Background"] = Managers.AssetManager.Assets.HS_Background.Value;
+
+            Variables["actions.template.destroy"] = new UnityEngine.Events.UnityAction(() => {  });
+            Variables["actions.template.build"] = new UnityEngine.Events.UnityAction(() => { });
+
+            //Font
+            Variables["assets.F_crimson_regular"]       = Managers.AssetManager.Assets.CrimsonTextFont.Value;
+            Variables["assets.F_crimson_bold"]          = Managers.AssetManager.Assets.CrimsonTextBoldFont.Value;
+            Variables["assets.F_jetbrainsmono_regular"] = Managers.AssetManager.Assets.JetBrainsMonoFont.Value;
+
+            //Workbench
+            Variables["workbench.title"]                    = Localization.instance.Localize("$hud_crafting");
+            Variables["workbench.selecteditem.name"]        = CraftingBridge.GetAvailableRecipes().Count > 0 ? CraftingBridge.GetAvailableRecipes()[0].GetName() : "No recipe found";
+            Variables["workbench.selecteditem.description"] = CraftingBridge.GetAvailableRecipes().Count > 0 ? CraftingBridge.GetAvailableRecipes()[0].GetDescription() : "No recipe found";
+            //localPlayer.GetInventory().GetAllItems(recipe.m_item.m_itemData.m_shared.m_name, m_tempItemList); !!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        }
+
+        /// <summary>
+        /// Tries to get a value from the variables list based off of an identifiaction path - Example: "player.health". 
+        /// If the value is not found, a predefined default value is returned instead.
+        /// </summary>
+        /// <typeparam name="T">Wanted return type of the variable</typeparam>
+        /// <param name="identificationPath">Identification path of the variable. Example: "player.health"</param>
+        /// <returns>Either the value associated with the identificaiton path or a default value assigned to the wanted return type.</returns>
+        public static T GetVariableOrDefault<T>(string identificationPath) {
+            if(typeof(T) == typeof(TMPro.TMP_FontAsset)) {
+                Managers.LogManager.LogWarning($"Getting font variable \"{identificationPath}\"");
+            }
+
+            try {
+                if (identificationPath != null) {
+                    identificationPath = identificationPath.Replace("{", "");
+                    identificationPath = identificationPath.Replace("}", "");
+
+                    if (Variables.ContainsKey(identificationPath) && Variables[identificationPath].GetType() == typeof(T)) {
+                        return (T)Variables[identificationPath];
+                    }
+                }
+            }
+            catch {
+                Managers.LogManager.LogError($"Failed to read an XML variable \"{identificationPath}\"!");
+            }
+
+            // If variable doesn't exist, return the type's default value.
+            return typeof(T) switch {
+                System.Type t when t == typeof(string) => (T)(object)("<Missing text " + identificationPath + ">"),                       //string
+                System.Type t when t == typeof(UnityEngine.Sprite) => (T)(object)Managers.AssetManager.Assets.Missing.Value,              //sprite
+                System.Type t when t == typeof(TMPro.TMP_FontAsset) => (T)(object)Managers.AssetManager.Assets.CrimsonTextFont.Value,     //font
+                System.Type t when t == typeof(UnityEngine.Events.UnityAction) => (T)(object)new UnityEngine.Events.UnityAction(() => { Managers.LogManager.LogWarning("This action was not defined! => " + identificationPath); }),
+                _ => default
+            };
+        }
+
+        /// <summary>
+        /// Tries to get a value from the variables list based off of an identifiaction path - Example: "player.health". 
+        /// If the value is not found, a custom default value is returned instead.
+        /// </summary>
+        /// <typeparam name="T">Wanted return type of the variable</typeparam>
+        /// <param name="identificationPath">Identification path of the variable. Example: "player.health"</param>
+        /// <param name="customDefaultValue">custom default value that gets returned when the identifiaction path does not have any associated values.</param>
+        /// <returns>Either the value associated with the identificaiton path or a default value assigned to the wanted return type.</returns>
+        public static T GetVariableOrDefault<T>(string identificationPath, T customDefaultValue) {
+            identificationPath = identificationPath.Replace("{", "");
+            identificationPath = identificationPath.Replace("}", "");
+
+            if (Variables.ContainsKey(identificationPath) && Variables[identificationPath].GetType() == typeof(T)) {
+                return (T)Variables[identificationPath];
+            }
+
+            // If variable doesn't exist, return the type's default value.
+            return customDefaultValue;
+        }
+    }
+}

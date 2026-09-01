@@ -11,42 +11,42 @@ namespace EldenUI.Bridges {
         }
         /// <returns>Player's maximum eitr amount</returns>
         public static float GetMaxEitr() {
-            if (GetPlayer() == null || SceneBridge.CurrentSceneType != SceneType.Game) {
+            if (GetPlayer() == null || SceneBridge.CurrentScene != Scenes.Game) {
                 return 0;
             }
             return GetPlayer().GetMaxEitr();
         }
         /// <returns>Player's current eitr amount</returns>
         public static float GetEitr() {
-            if (GetPlayer() == null || SceneBridge.CurrentSceneType != SceneType.Game) {
+            if (GetPlayer() == null || SceneBridge.CurrentScene != Scenes.Game) {
                 return 0;
             }
             return GetPlayer().GetEitr();
         }
         /// <returns>Player's maximum health amount</returns>
         public static float GetMaxHealth() {
-            if (GetPlayer() == null || SceneBridge.CurrentSceneType != SceneType.Game) {
+            if (GetPlayer() == null || SceneBridge.CurrentScene != Scenes.Game) {
                 return 0;
             }
             return GetPlayer().GetMaxHealth();
         }
         /// <returns>Player's health amount</returns>
         public static float GetHealth() {
-            if(GetPlayer() == null || SceneBridge.CurrentSceneType != SceneType.Game) {
+            if(GetPlayer() == null || SceneBridge.CurrentScene != Scenes.Game) {
                 return 0;
             }
             return GetPlayer().GetHealth();
         }
         /// <returns>Player's maximum health amount</returns>
         public static float GetMaxStamina() {
-            if (GetPlayer() == null || SceneBridge.CurrentSceneType != SceneType.Game) {
+            if (GetPlayer() == null || SceneBridge.CurrentScene != Scenes.Game) {
                 return 0;
             }
             return GetPlayer().GetMaxStamina();
         }
         /// <returns>Player's maximum health amount</returns>
         public static float GetStamina() {
-            if (GetPlayer() == null || SceneBridge.CurrentSceneType != SceneType.Game) {
+            if (GetPlayer() == null || SceneBridge.CurrentScene != Scenes.Game) {
                 return 0;
             }
             return GetPlayer().GetStamina();
@@ -79,6 +79,27 @@ namespace EldenUI.Bridges {
                 default:
                     return GuardianType.None;
             };
+        }
+
+        public static CraftingStation GetCurrentCraftingStation() {
+            if (SceneBridge.CurrentScene != Scenes.Game) {
+                return null;
+            }
+            return GetPlayer().GetCurrentCraftingStation();
+        }
+
+        public static Inventory GetInventory() {
+            if (SceneBridge.CurrentScene != Scenes.Game) {
+                return null;
+            }
+            return GetPlayer().GetInventory();
+        }
+
+        public static List<ItemDrop.ItemData> GetInventoryContents() {
+            if (SceneBridge.CurrentScene != Scenes.Game) {
+                return new List<ItemDrop.ItemData>();
+            }
+            return GetInventory().GetAllItems();
         }
     }
 }

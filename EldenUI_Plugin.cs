@@ -96,57 +96,19 @@ namespace EldenUI
         private static void AlterMainMenuGUI(Scene scene) {
             if(scene.name != SceneNames.MainMenu) return;
 
-            Templates.TemplateManager.TemplateToNodeTree("Templates.MainMenu.xml").Build();
-            //Templates.TemplateManager.ExistingNodeTrees["Templates.MainMenu.xml"].Destroy();
-            UIManager.DisableVanillaHUD();
-
-            /*GameObject MenuElement = UIManager.GetRootObject();
-            GameObject MenuListElement = GameObject.Find("MenuList");
-            GameObject LogoElement = GameObject.Find("LOGO");
-
-            //Version text altering
-            TextMeshProUGUI versionText = GameObject.Find("version_text").GetComponent<TextMeshProUGUI>();
-            versionText.font = AssetManager.Assets.CrimsonTextFont.Value; //(TMP_FontAsset)runtimeAssets["fonts/crimsontext_regular"];
-            versionText.fontSize = 16;
-            versionText.text = Regex.Replace(versionText.text, @"^\w+\s([\d\.]+).*$", "Ver. $1");
-            versionText.color = ConfigurationManager.Entries.UnimportantTextColor.Value;
-            
-            //Menu and logo altering
-            GameObject CenterElementsRoot = new GameObject("Center elements");
-            CenterElementsRoot.transform.SetParent(MenuElement.transform);
-
-            //root
-            RectTransform CenterElementsRootRectTransform = CenterElementsRoot.AddComponent<RectTransform>();
-            CenterElementsRootRectTransform.anchorMin = new Vector2(0.5f, 0.5f);
-            CenterElementsRootRectTransform.anchorMax = new Vector2(0.5f, 0.5f);
-            CenterElementsRootRectTransform.pivot = new Vector2(0.5f, 0.5f);
-            CenterElementsRootRectTransform.localPosition = new Vector3(0, ConfigurationManager.Entries.MainMenu_Whole_YOffset.Value, 0);
-
-            //Logo
-            LogoElement.transform.SetParent(CenterElementsRootRectTransform);
-            RectTransform LogoElementRectTransform = LogoElement.GetComponent<RectTransform>();
-            LogoElementRectTransform.anchorMin = new Vector2(0.5f, 0.0f);
-            LogoElementRectTransform.anchorMax = new Vector2(0.5f, 0.0f);
-            LogoElementRectTransform.pivot = new Vector2(0.5f, 0.0f);
-            LogoElementRectTransform.localPosition = Vector2.zero + new Vector2(ConfigurationManager.Entries.MainMenu_Logo_XOffset.Value, 0);
-
-            //MenuList
-            MenuListElement.transform.SetParent(CenterElementsRootRectTransform);
-            RectTransform MenuListElementRectTransform = MenuListElement.GetComponent<RectTransform>();
-            MenuListElementRectTransform.anchorMin = new Vector2(0.5f, 1.0f);
-            MenuListElementRectTransform.anchorMax = new Vector2(0.5f, 1.0f);
-            MenuListElementRectTransform.pivot = new Vector2(0.5f, 1.0f);
-            MenuListElementRectTransform.localPosition = Vector2.zero;*/
+            Managers.UIManager.DisableVanillaHUD();
+            //Templates.TemplateManager.BuildTemplate("Template.MainMenu.xml");
+            Templates.TemplateManager.BuildTemplate("Workbench.xml");
         }
 
         [OnSceneChanged]
         private static void AlterGameGUI(Scene scene) {
-            if (scene.name != SceneNames.Game) {
-                return;
-            }
+            if (scene.name != SceneNames.Game) return;
 
-            UIManager.DisableVanillaHUD();
+            Managers.UIManager.DisableVanillaHUD();
+            Templates.TemplateManager.BuildTemplate("Game.xml");
 
+            /*
             GameObject HudRootElement = UIManager.GetRootObject();
             HudRootElement.transform.Find("crosshair").gameObject.SetActive(false);
 
@@ -173,7 +135,7 @@ namespace EldenUI
             
             mapTransform.SetAsLastSibling();
 
-            PlayerResourceBarList.Create(TopLeftRootElement);
+            PlayerResourceBarList.Create(TopLeftRootElement);*/
         }
 
         [HarmonyPatch(typeof(Hud), "UpdateGuardianPower")]

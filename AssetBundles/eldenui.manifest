@@ -1,12 +1,16 @@
 ManifestFileVersion: 0
-CRC: 19477220
+UnityVersion: 6000.0.61f1
+CRC: 297792201
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: 73d8bbb62ff95b0cd12c06778857ffa7
+    Hash: e80990866cae3638762866df1935f152
   TypeTreeHash:
     serializedVersion: 2
-    Hash: a844168cbaf08dd7b60821d905765c23
+    Hash: 2bd53a4ba93ddf03552a6ee192da3294
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 90be835c83816b77ae810fde2121e83d
 HashAppended: 0
 ClassTypes:
 - Class: 21
@@ -46,10 +50,15 @@ Assets:
 - Assets/Rectangle1Background.png
 - Assets/Guardians/Fader.png
 - Assets/crimson_text_regular.asset
+- Assets/GS_background.png
+- Assets/HS_bag.png
 - Assets/Rectangle1Overlay.png
+- Assets/jetbrainsmono_regular.asset
 - Assets/Guardians/Moder.png
 - Assets/missing.png
+- Assets/jetbrainsmono_regular_material.mat
 - Assets/Guardians/Queen.png
+- Assets/HS_background.png
 - Assets/BarForeground.png
 - Assets/crimson_text_bold.asset
 - Assets/crimson_text_regular_material.mat

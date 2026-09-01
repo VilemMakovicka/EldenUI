@@ -1,0 +1,12 @@
+﻿<canvas>
+    <container type="vertical" align="fill">
+        <image source="{game.logo}"/>
+        <button text-align="center" on-click="{template.build(CharacterSelection.xml) template.destroyCurrent()}"><text>Play</text></button>
+        <button text-align="center" on-click=""><text>Settings</text></button>
+        <button text-align="center" on-click=""><text>Exit</text></button>
+    </container>
+
+    <container align="bottom-right">
+        <text align="bottom-right" text-align="bottom-right" color="#453D2C">{game.version}</text>
+    </container>
+</canvas>

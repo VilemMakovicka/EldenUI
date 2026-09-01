@@ -1,0 +1,5 @@
+﻿<container>
+    <image source="{itemslot.background}"/>
+    <image source="{itemslot.foreground}"/>
+    <text align="bottom-right" text-align="bottom-right">x0</text>
+</container>

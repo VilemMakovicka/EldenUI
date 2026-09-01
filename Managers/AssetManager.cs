@@ -10,6 +10,9 @@ namespace EldenUI.Managers {
     public class AssetManager {
         public static class Assets {
             public static AssetEntry<TMP_FontAsset> CrimsonTextFont;
+            public static AssetEntry<TMP_FontAsset> CrimsonTextBoldFont;
+            public static AssetEntry<TMP_FontAsset> JetBrainsMonoFont;
+
             public static AssetEntry<Sprite> BarForeground;
             public static AssetEntry<Sprite> BarOverlayRight;
             public static AssetEntry<Sprite> BarOverlayLeft;
@@ -26,32 +29,24 @@ namespace EldenUI.Managers {
             public static AssetEntry<Sprite> Guardian_Fader;
 
             public static AssetEntry<Sprite> Missing;
+
+            public static AssetEntry<Sprite> GS_Background;
+            public static AssetEntry<Sprite> HS_Background;
+            public static AssetEntry<Sprite> HS_Bag;
         }
 
         [OnAwake]
         public static void LoadAssets() {
-            string resourceName = "EldenUI.AssetBundles.eldenui";
+            string resourcePath = "EldenUI.AssetBundles.eldenui";
             Assembly assembly = Assembly.GetExecutingAssembly();
 
-            using (Stream stream = assembly.GetManifestResourceStream(resourceName)) {
+            using (Stream stream = assembly.GetManifestResourceStream(resourcePath)) {
                 AssetBundle bundle = AssetBundle.LoadFromStream(stream);
 
-                TMP_FontAsset font = bundle.LoadAsset<TMP_FontAsset>("assets/crimson_text_regular.asset");
-                Material fontMaterial = bundle.LoadAsset<Material>("assets/crimson_text_regular_material.mat");
-                if (font != null && fontMaterial != null) {
-                    Shader tmproShader = Shader.Find("TextMeshPro/Mobile/Distance Field");
-                    if (tmproShader == null) {
-                        tmproShader = Shader.Find("TextMeshPro/Distance Field");
-                    }
+                Assets.CrimsonTextFont = new AssetEntry<TMP_FontAsset>(LoadFont(bundle, "assets/crimson_text_regular"));
+                Assets.CrimsonTextBoldFont = new AssetEntry<TMP_FontAsset>(LoadFont(bundle, "assets/crimson_text_bold"));
+                Assets.JetBrainsMonoFont = new AssetEntry<TMP_FontAsset>(LoadFont(bundle, "assets/jetbrainsmono_regular"));
 
-                    fontMaterial.shader = tmproShader;
-                    fontMaterial.mainTexture = font.atlasTexture;
-
-                    font.material = fontMaterial;
-                    font.materialHashCode = TMP_TextUtilities.GetSimpleHashCode(fontMaterial.name);
-                }
-
-                Assets.CrimsonTextFont = new AssetEntry<TMP_FontAsset>(font);
                 Assets.BarForeground = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/barforeground.png"));
                 Assets.BarOverlayRight = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/barforegroundrightedge.png"));
                 Assets.BarOverlayLeft = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/baroverlayleftedge.png"));
@@ -68,7 +63,29 @@ namespace EldenUI.Managers {
                 Assets.Guardian_Fader    = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/guardians/Fader.png"));
 
                 Assets.Missing = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/missing.png"));
+
+                //Generic Sprite
+                Assets.GS_Background = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/GS_Background.png"));
+
+                //Header Sprite
+                Assets.HS_Background = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/HS_background.png"));
+                Assets.HS_Bag = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/HS_bag.png"));
             }
+        }
+
+        private static TMP_FontAsset LoadFont(AssetBundle bundle, string name) {
+            TMP_FontAsset font = bundle.LoadAsset<TMP_FontAsset>(name + ".asset");
+            Material fontMaterial = bundle.LoadAsset<Material>(name + "_material.mat");
+
+            if (font != null && fontMaterial != null) {
+                //fontMaterial.shader = Shader.Find("TextMeshPro/Distance Field");
+                //fontMaterial.mainTexture = font.atlasTexture;
+
+                //font.material = fontMaterial;
+                //font.materialHashCode = TMP_TextUtilities.GetSimpleHashCode(fontMaterial.name);
+            }
+
+            return font;
         }
 
         public static Sprite GetCurrentGuardianIcon() {

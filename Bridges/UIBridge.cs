@@ -3,22 +3,32 @@ using UnityEngine;
 
 namespace EldenUI.Bridges {
     class UIBridge {
+        private static List<string> MenuObjectNames = new List<string> { 
+            "GUI/StartGui/Menu/Canvas Changelog",
+            "GUI/StartGui/Menu/TopRight",
+            "GUI/StartGui/Menu/modded_text",
+            "GUI/StartGui/Menu/showlog",
+            "GUI/StartGui/Menu/version_text",
+            "GUI/StartGui/Menu/Logo",
+            "GUI/StartGui/Menu"
+        };
+
+        private static List<string> GameObjectNames = new List<string> {
+            "HUD/hudroot/healthpanel",
+            "HUD/hudroot/staminapanel",
+            "HUD/hudroot/eitrpanel",
+            "HUD/hudroot/HotKeyBar",
+            "HUD/hudroot/crosshair"
+        };
+
         public static List<GameObject> FetchVanillaUIObjects() {
             List<GameObject> vanillaUIObjects = new List<GameObject>();
 
             switch (SceneBridge.CurrentSceneName) {
                 case SceneNames.MainMenu:
-                    vanillaUIObjects.Add(GameObject.Find("Canvas Changelog"));
-                    vanillaUIObjects.Add(GameObject.Find("TopRight"));
-                    vanillaUIObjects.Add(GameObject.Find("modded_text"));
-                    vanillaUIObjects.Add(GameObject.Find("showlog"));
-                    break;
+                    foreach (string name in MenuObjectNames) vanillaUIObjects.Add(GameObject.Find(name)); break;
                 case SceneNames.Game:
-                    vanillaUIObjects.Add(GameObject.Find("healthpanel"));
-                    vanillaUIObjects.Add(GameObject.Find("staminapanel"));
-                    vanillaUIObjects.Add(GameObject.Find("eitrpanel"));
-                    vanillaUIObjects.Add(GameObject.Find("HotKeyBar"));
-                    break;
+                    foreach (string name in GameObjectNames) vanillaUIObjects.Add(GameObject.Find(name)); break;
             }
 
             return vanillaUIObjects;
