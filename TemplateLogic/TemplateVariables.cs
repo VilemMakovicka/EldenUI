@@ -65,6 +65,9 @@ namespace EldenUI.Templates {
             }
 
             // If variable doesn't exist, return the type's default value.
+            if(typeof(T) == typeof(UnityEngine.Sprite)){
+                Managers.LogManager.LogError($"Sprite \"{identificationPath}\" not found!");
+            }
             return typeof(T) switch {
                 System.Type t when t == typeof(string) => (T)(object)("<Missing text " + identificationPath + ">"),                       //string
                 System.Type t when t == typeof(UnityEngine.Sprite) => (T)(object)Managers.AssetManager.Assets.Missing.Value,              //sprite

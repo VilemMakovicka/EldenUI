@@ -8,8 +8,6 @@ using System.Text.RegularExpressions;
 using System.Linq;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-
-using EldenUI.UI;
 using EldenUI.Managers;
 using EldenUI.Attributes;
 
@@ -89,7 +87,7 @@ namespace EldenUI
         [OnActiveBossChanged]
         private static void bossUIUpdate(Character boss) {
             if (boss == null) return;
-            UIFactory.CreateBossBar(out BossBarUIElement asfhsdnglnsgjnlkdjn, boss.GetHoverName(), () => boss.GetHealthPercentage());
+            //UIFactory.CreateBossBar(out BossBarUIElement asfhsdnglnsgjnlkdjn, boss.GetHoverName(), () => boss.GetHealthPercentage());
         }
 
         [OnSceneChanged]

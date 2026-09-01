@@ -1,7 +1,7 @@
 ﻿using System.Xml.Linq;
 using UnityEngine;
 
-namespace EldenUI.Templates.a {
+namespace EldenUI.Templates {
     public class ContainerNode : GUINode {
         public UnityEngine.UI.LayoutGroup Layout;
 

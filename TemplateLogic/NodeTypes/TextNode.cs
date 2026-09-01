@@ -2,11 +2,11 @@
 using UnityEngine;
 using TMPro;
 
-namespace EldenUI.Templates.a {
+namespace EldenUI.Templates {
     public class TextNode : GUINode {
         protected TextMeshProUGUI textComponent;
 
-        public string Text => Text.Contains("{") && Text.Contains("}") ? TemplateVariables.GetVariableOrDefault<string>(Text)  : TextContent;
+        public string Text => TextContent.Contains("{") && TextContent.Contains("}") ? TemplateVariables.GetVariableOrDefault<string>(TextContent)  : TextContent;
         public TextWrappingModes Wrap => GetAttribute("wrap") switch {
             "none"   => TextWrappingModes.NoWrap,
             "normal" => TextWrappingModes.Normal,
