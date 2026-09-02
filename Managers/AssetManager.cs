@@ -4,7 +4,9 @@ using System.Reflection;
 using UnityEngine;
 using TMPro;
 using EldenUI.Bridges;
-
+using System.Linq;
+using System.Collections.Generic;
+using System.Text;
 
 namespace EldenUI.Managers {
     public class AssetManager {
@@ -33,60 +35,111 @@ namespace EldenUI.Managers {
             public static AssetEntry<Sprite> GS_Background;
             public static AssetEntry<Sprite> HS_Background;
             public static AssetEntry<Sprite> HS_Bag;
+
+            public static AssetEntry<Sprite> SB_KG_Square;
+            public static AssetEntry<Sprite> SB_KG_X;
+            public static AssetEntry<Sprite> SB_KG_Circle;
+            public static AssetEntry<Sprite> SB_KG_Triangle;
+
+            public static Dictionary<string, Sprite> Sprites = new Dictionary<string, Sprite>();
+            public static Dictionary<string, TMP_FontAsset> Fonts = new Dictionary<string, TMP_FontAsset>();
+
+            public static string toString() {
+                StringBuilder stringBuilder = new StringBuilder();
+
+                foreach(var sprite in Sprites.Values) {
+                    stringBuilder.AppendLine(sprite.name);
+                }
+
+                foreach(var font in Fonts.Values) {
+                    stringBuilder.AppendLine(font.name);
+                }
+
+                return stringBuilder.ToString();
+            }
+        }
+
+        /// <summary>
+        /// Tries getting a font from the plugin's loaded assets. If the font isn't found, returns a fallback font.
+        /// </summary>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        public static TMP_FontAsset GetFont(string name) {
+            Assets.Fonts.TryGetValue(name, out var font);
+            return font ?? Assets.Fonts["fallback"];
+        }
+
+        /// <summary>
+        /// Tries getting a sprite from the plugin's loaded assets. If the font isn't found, returns a fallback sprite.
+        /// </summary>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        public static Sprite GetSprite(string name) {
+            Assets.Sprites.TryGetValue(name, out var sprite); 
+            return sprite ?? Assets.Sprites["fallback"];
         }
 
         [OnAwake]
         public static void LoadAssets() {
-            string resourcePath = "EldenUI.AssetBundles.eldenui";
+            string resourcePath = "EldenUI.AssetBundles.eldenui"; //To config
             Assembly assembly = Assembly.GetExecutingAssembly();
 
-            using (Stream stream = assembly.GetManifestResourceStream(resourcePath)) {
-                AssetBundle bundle = AssetBundle.LoadFromStream(stream);
+            using Stream stream = assembly.GetManifestResourceStream(resourcePath);
+            AssetBundle assetBundle = AssetBundle.LoadFromStream(stream);
+            string[] allAssetNames = assetBundle.GetAllAssetNames();
 
-                Assets.CrimsonTextFont = new AssetEntry<TMP_FontAsset>(LoadFont(bundle, "assets/crimson_text_regular"));
-                Assets.CrimsonTextBoldFont = new AssetEntry<TMP_FontAsset>(LoadFont(bundle, "assets/crimson_text_bold"));
-                Assets.JetBrainsMonoFont = new AssetEntry<TMP_FontAsset>(LoadFont(bundle, "assets/jetbrainsmono_regular"));
+            foreach (string assetName in allAssetNames) {
+                ///A single sprite asset can hold multiple sprites which is why I'm making an array of all "Sub-Assets" 
+                Sprite[] allSpritesInAsset = assetBundle.LoadAssetWithSubAssets<Sprite>(assetName);
+                if (allSpritesInAsset == null) continue;
 
-                Assets.BarForeground = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/barforeground.png"));
-                Assets.BarOverlayRight = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/barforegroundrightedge.png"));
-                Assets.BarOverlayLeft = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/baroverlayleftedge.png"));
-                Assets.GuardianPowerBackground = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/Rectangle1Background.png"));
-                Assets.GuardianPowerOverlay = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/Rectangle1Overlay.png"));
-                Assets.Logo = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/Logo.png"));
-
-                Assets.Guardian_Eikthyr  = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/guardians/Eikthyr.png"));
-                Assets.Guardian_Elder    = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/guardians/Elder.png"));
-                Assets.Guardian_Bonemass = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/guardians/Bonemass.png"));
-                Assets.Guardian_Moder    = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/guardians/Moder.png"));
-                Assets.Guardian_Yagluth  = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/guardians/Yagluth.png"));
-                Assets.Guardian_Queen    = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/guardians/Queen.png"));
-                Assets.Guardian_Fader    = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/guardians/Fader.png"));
-
-                Assets.Missing = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/missing.png"));
-
-                //Generic Sprite
-                Assets.GS_Background = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/GS_Background.png"));
-
-                //Header Sprite
-                Assets.HS_Background = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/HS_background.png"));
-                Assets.HS_Bag = new AssetEntry<Sprite>(bundle.LoadAsset<Sprite>("assets/HS_bag.png"));
-            }
-        }
-
-        private static TMP_FontAsset LoadFont(AssetBundle bundle, string name) {
-            TMP_FontAsset font = bundle.LoadAsset<TMP_FontAsset>(name + ".asset");
-            Material fontMaterial = bundle.LoadAsset<Material>(name + "_material.mat");
-
-            if (font != null && fontMaterial != null) {
-                //fontMaterial.shader = Shader.Find("TextMeshPro/Distance Field");
-                //fontMaterial.mainTexture = font.atlasTexture;
-
-                //font.material = fontMaterial;
-                //font.materialHashCode = TMP_TextUtilities.GetSimpleHashCode(fontMaterial.name);
+                foreach (var sprite in allSpritesInAsset) {
+                    Assets.Sprites[sprite.name] = sprite;
+                }
             }
 
-            return font;
+            TMP_FontAsset[] allFonts = assetBundle.LoadAllAssets<TMP_FontAsset>();
+            foreach (var font in allFonts) {
+                Assets.Fonts[font.name] = font;
+            }
+
+            Assets.CrimsonTextFont = new AssetEntry<TMP_FontAsset>(LoadFont(assetBundle, "assets/crimson_text_regular"));
+            Assets.CrimsonTextBoldFont = new AssetEntry<TMP_FontAsset>(LoadFont(assetBundle, "assets/crimson_text_bold"));
+            Assets.JetBrainsMonoFont = new AssetEntry<TMP_FontAsset>(LoadFont(assetBundle, "assets/jetbrainsmono_regular"));
+
+            Assets.BarForeground = new AssetEntry<Sprite>(assetBundle.LoadAsset<Sprite>("assets/barforeground.png"));
+            Assets.BarOverlayRight = new AssetEntry<Sprite>(assetBundle.LoadAsset<Sprite>("assets/barforegroundrightedge.png"));
+            Assets.BarOverlayLeft = new AssetEntry<Sprite>(assetBundle.LoadAsset<Sprite>("assets/baroverlayleftedge.png"));
+            Assets.GuardianPowerBackground = new AssetEntry<Sprite>(assetBundle.LoadAsset<Sprite>("assets/Rectangle1Background.png"));
+            Assets.GuardianPowerOverlay = new AssetEntry<Sprite>(assetBundle.LoadAsset<Sprite>("assets/Rectangle1Overlay.png"));
+            Assets.Logo = new AssetEntry<Sprite>(assetBundle.LoadAsset<Sprite>("assets/Logo.png"));
+
+            Assets.Guardian_Eikthyr = new AssetEntry<Sprite>(assetBundle.LoadAsset<Sprite>("assets/guardians/Eikthyr.png"));
+            Assets.Guardian_Elder = new AssetEntry<Sprite>(assetBundle.LoadAsset<Sprite>("assets/guardians/Elder.png"));
+            Assets.Guardian_Bonemass = new AssetEntry<Sprite>(assetBundle.LoadAsset<Sprite>("assets/guardians/Bonemass.png"));
+            Assets.Guardian_Moder = new AssetEntry<Sprite>(assetBundle.LoadAsset<Sprite>("assets/guardians/Moder.png"));
+            Assets.Guardian_Yagluth = new AssetEntry<Sprite>(assetBundle.LoadAsset<Sprite>("assets/guardians/Yagluth.png"));
+            Assets.Guardian_Queen = new AssetEntry<Sprite>(assetBundle.LoadAsset<Sprite>("assets/guardians/Queen.png"));
+            Assets.Guardian_Fader = new AssetEntry<Sprite>(assetBundle.LoadAsset<Sprite>("assets/guardians/Fader.png"));
+
+            Assets.Missing = new AssetEntry<Sprite>(assetBundle.LoadAsset<Sprite>("assets/missing.png"));
+
+            //Generic Sprite
+            Assets.GS_Background = new AssetEntry<Sprite>(assetBundle.LoadAsset<Sprite>("assets/GS_Background.png"));
+
+            Sprite[] SB_CC = assetBundle.LoadAssetWithSubAssets<Sprite>("assets/GS_CC.png");
+            Assets.SB_KG_Circle = new AssetEntry<Sprite>(SB_CC.FirstOrDefault(s => s.name == "SB_KG_Circle"));
+            Assets.SB_KG_X = new AssetEntry<Sprite>(SB_CC.FirstOrDefault(s => s.name == "SB_KG_X"));
+            Assets.SB_KG_Square = new AssetEntry<Sprite>(SB_CC.FirstOrDefault(s => s.name == "SB_KG_Square"));
+            Assets.SB_KG_Triangle = new AssetEntry<Sprite>(SB_CC.FirstOrDefault(s => s.name == "SB_KG_Triangle"));
+
+
+            //Header Sprite
+            Assets.HS_Background = new AssetEntry<Sprite>(assetBundle.LoadAsset<Sprite>("assets/HS_background.png"));
+            Assets.HS_Bag = new AssetEntry<Sprite>(assetBundle.LoadAsset<Sprite>("assets/HS_bag.png"));
         }
+
+        private static TMP_FontAsset LoadFont(AssetBundle bundle, string name) => bundle.LoadAsset<TMP_FontAsset>(name + ".asset");
 
         public static Sprite GetCurrentGuardianIcon() {
             switch (PlayerBridge.GetGuardianType()) {

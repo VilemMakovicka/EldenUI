@@ -9,7 +9,7 @@ namespace EldenUI {
     public static class RecipeExtensions {
         /// <returns>Name of the associated item with this recipe</returns>
         public static string GetName(this Recipe recipe) {
-            return Localization.instance.Localize(recipe.m_item.m_itemData.m_shared.m_name);
+            return Localization.instance.Localize(recipe.GetItemData().GetName());
         }
 
         public static Sprite GetIcon(this Recipe recipe) {
@@ -28,6 +28,12 @@ namespace EldenUI {
 
         public static ItemDrop.ItemData GetItemData(this Recipe recipe) {
             return recipe.m_item.m_itemData;
+        }
+
+        public static List<ItemDrop.ItemData> AsItems(this List<Recipe> recipes) {
+            List<ItemDrop.ItemData> items = new List<ItemDrop.ItemData>();
+            foreach (var recipe in recipes) items.Add(recipe.GetItemData());
+            return items;
         }
     }
 }

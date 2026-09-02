@@ -16,5 +16,15 @@ namespace EldenUI.Bridges {
             PlayerBridge.GetPlayer().GetAvailableRecipes(ref output);
             return output;
         }
+
+        public static Recipe GetFirstAvailableRecipe() {
+            List<Recipe> availableRecipes = GetAvailableRecipes();
+
+            if (availableRecipes.Count() > 0) {
+                return availableRecipes[0];
+            }
+
+            return null;
+        }
     }
 }

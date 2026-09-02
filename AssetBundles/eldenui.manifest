@@ -1,16 +1,16 @@
 ManifestFileVersion: 0
 UnityVersion: 6000.0.61f1
-CRC: 297792201
+CRC: 4162611842
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: e80990866cae3638762866df1935f152
+    Hash: beda5cddec53004a68558914695e9a78
   TypeTreeHash:
     serializedVersion: 2
     Hash: 2bd53a4ba93ddf03552a6ee192da3294
   IncrementalBuildHash:
     serializedVersion: 2
-    Hash: 90be835c83816b77ae810fde2121e83d
+    Hash: fbac5ff09fcce562ef89a910c9516bbb
 HashAppended: 0
 ClassTypes:
 - Class: 21
@@ -33,6 +33,8 @@ SerializeReferenceClassIdentifiers:
 - AssemblyName: Unity.TextMeshPro
   ClassName: TMPro.KerningTable
 - AssemblyName: Unity.TextMeshPro
+  ClassName: TMPro.LigatureSubstitutionRecord
+- AssemblyName: Unity.TextMeshPro
   ClassName: TMPro.TMP_Character
 - AssemblyName: Unity.TextMeshPro
   ClassName: TMPro.TMP_FontFeatureTable
@@ -46,6 +48,12 @@ SerializeReferenceClassIdentifiers:
   ClassName: UnityEngine.TextCore.GlyphMetrics
 - AssemblyName: UnityEngine.TextCoreFontEngineModule
   ClassName: UnityEngine.TextCore.GlyphRect
+- AssemblyName: UnityEngine.TextCoreFontEngineModule
+  ClassName: UnityEngine.TextCore.LowLevel.GlyphAdjustmentRecord
+- AssemblyName: UnityEngine.TextCoreFontEngineModule
+  ClassName: UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord
+- AssemblyName: UnityEngine.TextCoreFontEngineModule
+  ClassName: UnityEngine.TextCore.LowLevel.GlyphValueRecord
 Assets:
 - Assets/Rectangle1Background.png
 - Assets/Guardians/Fader.png
@@ -57,6 +65,7 @@ Assets:
 - Assets/Guardians/Moder.png
 - Assets/missing.png
 - Assets/jetbrainsmono_regular_material.mat
+- Assets/GS_CC.png
 - Assets/Guardians/Queen.png
 - Assets/HS_background.png
 - Assets/BarForeground.png

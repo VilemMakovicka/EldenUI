@@ -63,7 +63,6 @@ namespace EldenUI
         Character lastFrameBoss;
         private void Update() {
             OnUpdate?.Invoke();
-
             foreach (var method in s_updateMethods) {
                 method.Invoke(null, null);
             }

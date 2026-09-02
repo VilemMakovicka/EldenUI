@@ -12,23 +12,24 @@
             <text>itemgrid</text>
         </container>
         <container size="700, 1000" type="vertical" expand-width="true" align-content="top-left">
-            <text align="top-fill" font="{assets.F_crimson_bold}" font-size="45">{workbench.selecteditem.name}</text>
-            <text align="top-fill">{workbench.selecteditem.description}</text>
-            <text align="top-fill">Required items</text>
+            <text align="top-fill" text-align="top-left" color="#CCCCCC" font="{assets.F_crimson_bold}" font-size="45">{workbench.selecteditem.name}</text>
+            <text align="top-fill" text-align="top-left" color="#9C9C9C" size="0, 800">{workbench.selecteditem.description}</text>
+            <text align="top-fill" text-align="top-left" color="#9C9C9C">Required items</text>
         </container>
         <container size="500, 1000">
-            <image align="fill"/>
+            <image align="fill" name="background"/>
+            <image align="top-center" name="item_icon" source="{workbench.selecteditem.icon}" size="250"/>
         </container>
     </container>
-    <container align="bottom-fill">
-        <container type="horizontal">
-            <container type="horizontal">
-                <image source="{keybind.workbench.select}" size="20, 20"/>
-                <text align="bottom-left" text-align="bottom-left" color="#453D2C" font="{assets.F_crimson_bold}">select</text>
+    <container align="bottom-fill" size="0, 100">
+        <container type="horizontal" expand="true">
+            <container type="horizontal" align-content="center" spacing="5">
+                <image source="{keybind.workbench.select}" size="40"/>
+                <text align="bottom-left" text-align="left" color="#CCCCCC">Select</text>
             </container>
-            <container type="horizontal">
-                <image source="{keybind.workbench.back}" size="20, 20"/>
-                <text align="bottom-left" text-align="bottom-left" color="#453D2C" font="{assets.F_crimson_bold}">back</text>
+            <container type="horizontal" align-content="center" spacing="5">
+                <image source="{keybind.workbench.back}" size="40"/>
+                <text align="bottom-left" text-align="left" color="#CCCCCC">Back</text>
             </container>
         </container>
     </container>

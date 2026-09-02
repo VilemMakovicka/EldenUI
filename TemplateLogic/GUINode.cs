@@ -59,6 +59,7 @@ namespace EldenUI.Templates {
             if (parent != null) transform.SetParent(parent.transform);
             transform.anchoredPosition = Vector2.zero;
 
+
             //attributes
             if (Attributes.ContainsKey("size")) transform.sizeDelta = GetAttribute("size").ToVector2();
             if (Attributes.ContainsKey("offset")) transform.anchoredPosition = GetAttribute("offset").ToVector2();
@@ -72,7 +73,11 @@ namespace EldenUI.Templates {
                     transform.anchorMin = new Vector2(0, 0);
                     transform.anchorMax = new Vector2(0, 0);
                     transform.pivot = new Vector2(0, 0); break;
-                 case "fill":
+                case "top-center":
+                    transform.anchorMin = new Vector2(0.5f, 1);
+                    transform.anchorMax = new Vector2(0.5f, 1);
+                    transform.pivot = new Vector2(0.5f, 1); break;
+                case "fill":
                     transform.anchorMin = new Vector2(0, 0);
                     transform.anchorMax = new Vector2(1, 1);
                     transform.pivot = new Vector2(0.5f, 0.5f);

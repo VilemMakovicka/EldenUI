@@ -2,12 +2,14 @@
 using System.IO;
 using System.Reflection;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace EldenUI.Templates {
     public static class TemplateManager {
         public static Dictionary<string, GUINode> ExistingNodeTrees = new Dictionary<string, GUINode>();
 
         public static void BuildTemplate(string templatePath) => TemplateToNodeTree(templatePath).Build();
+        public static void BuildTemplate(string templatePath, GameObject parent) => TemplateToNodeTree(templatePath).Build(parent);
         public static void DestroyTemplate(string templatePath) => GetNodeTree(templatePath).Destroy();
         public static bool TemplateExists(string templatePath) => ExistingNodeTrees.ContainsKey(templatePath);
 

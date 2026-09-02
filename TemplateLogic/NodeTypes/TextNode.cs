@@ -48,14 +48,17 @@ namespace EldenUI.Templates {
         public override void Build(GameObject parent) {
             base.Build(parent);
 
-            textComponent = gameObject.AddComponent<TextMeshProUGUI>();
+            gameObject.Disable(); // disabling this object before adding a textmeshpro component is necessary as the component in runtime starts looking for fonts that aren't included in the game's files. This prevents that from happening.
 
+            textComponent = gameObject.AddComponent<TextMeshProUGUI>();
             textComponent.font = Font;
             textComponent.text = Text;
             textComponent.color = TextColor;
             textComponent.fontSize = FontSize;
             textComponent.alignment = TextAlign;
             textComponent.textWrappingMode = Wrap;
+
+            gameObject.Enable();
         }
 
         public override void Update() {

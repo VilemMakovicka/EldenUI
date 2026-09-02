@@ -52,6 +52,9 @@
     <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=10.0.0.9, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>packages\Microsoft.Bcl.AsyncInterfaces.10.0.9\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
     </Reference>
+    <Reference Include="netstandard">
+      <HintPath>Libs\netstandard.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
@@ -122,6 +125,7 @@
     <Compile Include="Attributes\OnSceneChangedAttribute.cs" />
     <Compile Include="Bridges\CraftingBridge.cs" />
     <Compile Include="Bridges\InventoryBridge.cs" />
+    <Compile Include="Bridges\Items\WeaponItemInfo.cs" />
     <Compile Include="Bridges\SceneBridge.cs" />
     <Compile Include="Bridges\UIBridge.cs" />
     <Compile Include="Extensions\ItemDataExtensions.cs" />
@@ -129,6 +133,8 @@
     <Compile Include="Extensions\StringExtensions.cs" />
     <Compile Include="Extensions\GameObjectExtensions.cs" />
     <Content Include=".gitignore" />
+    <Compile Include="Bridges\Items\ItemInfo.cs" />
+    <Compile Include="HierarchicalDictionary.cs" />
     <Compile Include="Managers\AssetManager.cs" />
     <Compile Include="Managers\LogManager.cs" />
     <Compile Include="Bridges\TerminalBridge.cs" />
@@ -139,6 +145,7 @@
     <Compile Include="Managers\SceneManager.cs" />
     <Compile Include="Managers\UIManager.cs" />
     <Compile Include="Attributes\OnUpdateAttribute.cs" />
+    <Compile Include="ProgramConfiguration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SceneNames.cs" />
     <Compile Include="TemplateLogic\GUINode.cs" />
@@ -147,6 +154,7 @@
     <Compile Include="TemplateLogic\NodeTypes\ContainerNode.cs" />
     <Compile Include="TemplateLogic\NodeTypes\GenericNode.cs" />
     <Compile Include="TemplateLogic\NodeTypes\ImageNode.cs" />
+    <Compile Include="TemplateLogic\NodeTypes\InsertNode.cs" />
     <Compile Include="TemplateLogic\NodeTypes\TextNode.cs" />
     <Compile Include="TemplateLogic\TemplateManager.cs" />
     <Compile Include="TemplateLogic\TemplateVariables.cs" />

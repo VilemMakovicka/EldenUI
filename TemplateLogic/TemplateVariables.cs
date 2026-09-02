@@ -1,13 +1,35 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using UnityEngine;
+using System.Collections.Generic;
 using EldenUI.Attributes;
 using EldenUI.Bridges;
+using EldenUI.Bridges.Items;
+using EldenUI.Managers;
 
 namespace EldenUI.Templates {
     public static class TemplateVariables {
         public static Dictionary<string, object> Variables { get; private set; } = new Dictionary<string, object>();
+        public static HierarchicalDictionary Vars = new HierarchicalDictionary {
+            ["game"] = new HierarchicalDictionary {
+                ["version"] = "0.221.12",
+                ["logo"] = (Func<Sprite>)(() => AssetManager.GetSprite("Logo"))
+            },
+            ["player"] = new HierarchicalDictionary {
+                ["health"] = (Func<float>)(() => PlayerBridge.GetHealth()),
+                ["eitr"] = (Func<float>)(() => PlayerBridge.GetEitr()),
+                ["stamina"] = (Func<float>)(() => PlayerBridge.GetStamina()),
+                ["inventory"] = new HierarchicalDictionary {
+                    ["contents"] = (Func<List<ItemInfo>>)(() => PlayerBridge.GetInventoryContents().AsItemInfoList())
+                }
+            },
+            ["fonts"] = new HierarchicalDictionary {
+
+            }
+        };
 
         [OnUpdate]
         private static void OnUpdate() {
+
             Variables["player.health"] = PlayerBridge.GetHealth();
             Variables["player.stamina"] = PlayerBridge.GetStamina();
             Variables["player.eitr"] = PlayerBridge.GetEitr();
@@ -33,9 +55,14 @@ namespace EldenUI.Templates {
 
             //Workbench
             Variables["workbench.title"]                    = Localization.instance.Localize("$hud_crafting");
-            Variables["workbench.selecteditem.name"]        = CraftingBridge.GetAvailableRecipes().Count > 0 ? CraftingBridge.GetAvailableRecipes()[0].GetName() : "No recipe found";
-            Variables["workbench.selecteditem.description"] = CraftingBridge.GetAvailableRecipes().Count > 0 ? CraftingBridge.GetAvailableRecipes()[0].GetDescription() : "No recipe found";
-            //localPlayer.GetInventory().GetAllItems(recipe.m_item.m_itemData.m_shared.m_name, m_tempItemList); !!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+            Variables["workbench.selecteditem.name"]        = CraftingBridge.GetAvailableRecipes().Count > 0 ? ItemInfo.GatherInfoAboutItem(CraftingBridge.GetFirstAvailableRecipe().GetItemData()).GetName() : "No recipe found";
+            Variables["workbench.selecteditem.description"] = CraftingBridge.GetAvailableRecipes().Count > 0 ? ItemInfo.GatherInfoAboutItem(CraftingBridge.GetFirstAvailableRecipe().GetItemData()).GetDescription() : "No recipe found";
+            Variables["workbench.selecteditem.icon"]        = CraftingBridge.GetAvailableRecipes().Count > 0 ? CraftingBridge.GetFirstAvailableRecipe().GetIcon() : Managers.AssetManager.Assets.Missing.Value;
+            Variables["workbench.availablerecipes"] = CraftingBridge.GetAvailableRecipes();
+            Variables["workbench.availablerecipes.items"] = CraftingBridge.GetAvailableRecipes().AsItems();
+
+            Variables["keybind.workbench.select"] = Managers.AssetManager.Assets.SB_KG_X.Value;
+            Variables["keybind.workbench.back"] = Managers.AssetManager.Assets.SB_KG_Circle.Value;
         }
 
         /// <summary>
@@ -46,33 +73,20 @@ namespace EldenUI.Templates {
         /// <param name="identificationPath">Identification path of the variable. Example: "player.health"</param>
         /// <returns>Either the value associated with the identificaiton path or a default value assigned to the wanted return type.</returns>
         public static T GetVariableOrDefault<T>(string identificationPath) {
-            if(typeof(T) == typeof(TMPro.TMP_FontAsset)) {
-                Managers.LogManager.LogWarning($"Getting font variable \"{identificationPath}\"");
+            if (identificationPath != null) {
+                identificationPath = identificationPath.Replace("{", "");
+                identificationPath = identificationPath.Replace("}", "");
+
+                try { if (Variables.ContainsKey(identificationPath) && Variables[identificationPath].GetType() == typeof(T)) return (T)Variables[identificationPath]; }
+                catch (System.NullReferenceException) { Managers.LogManager.LogError($"{typeof(T)} \"{identificationPath}\" not found in variable list!"); }
+                catch (System.InvalidCastException) { Managers.LogManager.LogError($"Variable \"{identificationPath}\" is not of type \"{typeof(T)}\"!"); }
             }
 
-            try {
-                if (identificationPath != null) {
-                    identificationPath = identificationPath.Replace("{", "");
-                    identificationPath = identificationPath.Replace("}", "");
-
-                    if (Variables.ContainsKey(identificationPath) && Variables[identificationPath].GetType() == typeof(T)) {
-                        return (T)Variables[identificationPath];
-                    }
-                }
-            }
-            catch {
-                Managers.LogManager.LogError($"Failed to read an XML variable \"{identificationPath}\"!");
-            }
-
-            // If variable doesn't exist, return the type's default value.
-            if(typeof(T) == typeof(UnityEngine.Sprite)){
-                Managers.LogManager.LogError($"Sprite \"{identificationPath}\" not found!");
-            }
             return typeof(T) switch {
-                System.Type t when t == typeof(string) => (T)(object)("<Missing text " + identificationPath + ">"),                       //string
+                System.Type t when t == typeof(string) => (T)(object)("<Missing text " + identificationPath ?? "null" + ">"),                       //string
                 System.Type t when t == typeof(UnityEngine.Sprite) => (T)(object)Managers.AssetManager.Assets.Missing.Value,              //sprite
                 System.Type t when t == typeof(TMPro.TMP_FontAsset) => (T)(object)Managers.AssetManager.Assets.CrimsonTextFont.Value,     //font
-                System.Type t when t == typeof(UnityEngine.Events.UnityAction) => (T)(object)new UnityEngine.Events.UnityAction(() => { Managers.LogManager.LogWarning("This action was not defined! => " + identificationPath); }),
+                System.Type t when t == typeof(UnityEngine.Events.UnityAction) => (T)(object)new UnityEngine.Events.UnityAction(() => { Managers.LogManager.LogWarning("This action was not defined! => " + identificationPath ?? "null"); }),
                 _ => default
             };
         }
