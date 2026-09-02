@@ -1,181 +1,58 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{A43B3C26-7550-4903-AB8E-905DAFA198D3}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>8.0</LangVersion>
+    <Nullable>disable</Nullable>
     <RootNamespace>EldenUI</RootNamespace>
     <AssemblyName>EldenUI</AssemblyName>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <Deterministic>true</Deterministic>
-    <LangVersion>8.0</LangVersion>
-    <NuGetPackageImportStamp>
-    </NuGetPackageImportStamp>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
+
   <ItemGroup>
-    <Reference Include="0Harmony">
-      <HintPath>Libs\0Harmony.dll</HintPath>
-    </Reference>
-    <Reference Include="assembly_guiutils">
-      <HintPath>Libs\assembly_guiutils.dll</HintPath>
-    </Reference>
-    <Reference Include="assembly_utils">
-      <HintPath>Libs\assembly_utils.dll</HintPath>
-    </Reference>
-    <Reference Include="assembly_valheim">
-      <HintPath>Libs\assembly_valheim.dll</HintPath>
-    </Reference>
-    <Reference Include="BepInEx">
-      <HintPath>Libs\BepInEx.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=10.0.0.9, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\Microsoft.Bcl.AsyncInterfaces.10.0.9\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
-    </Reference>
-    <Reference Include="netstandard">
-      <HintPath>Libs\netstandard.dll</HintPath>
-    </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Core" />
-    <Reference Include="System.IO.Pipelines, Version=10.0.0.9, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\System.IO.Pipelines.10.0.9\lib\net462\System.IO.Pipelines.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Numerics" />
-    <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Text.Encodings.Web, Version=10.0.0.9, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\System.Text.Encodings.Web.10.0.9\lib\net462\System.Text.Encodings.Web.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Text.Json, Version=10.0.0.9, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\System.Text.Json.10.0.9\lib\net462\System.Text.Json.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
-    </Reference>
-    <Reference Include="System.ValueTuple" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Net.Http" />
-    <Reference Include="System.Xml" />
-    <Reference Include="Unity.TextMeshPro">
-      <HintPath>Libs\Unity.TextMeshPro.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine">
-      <HintPath>Libs\UnityEngine.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.AssetBundleModule">
-      <HintPath>Libs\UnityEngine.AssetBundleModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.CoreModule">
-      <HintPath>Libs\UnityEngine.CoreModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.TextCoreFontEngineModule">
-      <HintPath>Libs\UnityEngine.TextCoreFontEngineModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.TextCoreTextEngineModule">
-      <HintPath>Libs\UnityEngine.TextCoreTextEngineModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.TextRenderingModule">
-      <HintPath>Libs\UnityEngine.TextRenderingModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UI">
-      <HintPath>Libs\UnityEngine.UI.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UIModule">
-      <HintPath>Libs\UnityEngine.UIModule.dll</HintPath>
-    </Reference>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="All" />
+    <PackageReference Include="System.Text.Json" Version="10.0.9" />
+    <PackageReference Include="System.Buffers" Version="4.6.1" />
+    <PackageReference Include="System.Memory" Version="4.6.3" />
+    <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.1.2" />
+    <PackageReference Include="System.Threading.Tasks.Extensions" Version="4.6.3" />
+    <PackageReference Include="System.ValueTuple" Version="4.6.2" />
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.9" />
+    <PackageReference Include="System.IO.Pipelines" Version="10.0.9" />
+    <PackageReference Include="System.Numerics.Vectors" Version="4.6.1" />
+    <PackageReference Include="System.Text.Encodings.Web" Version="10.0.9" />
   </ItemGroup>
+
+  <!-- Assemblies -->
   <ItemGroup>
-    <Compile Include="AnchorPoints.cs" />
-    <Compile Include="AssetEntry.cs" />
-    <Compile Include="Attributes\OnActiveBossChangedAttribute.cs" />
-    <Compile Include="Attributes\OnAwakeAttribute.cs" />
-    <Compile Include="Attributes\OnSceneChangedAttribute.cs" />
-    <Compile Include="Bridges\CraftingBridge.cs" />
-    <Compile Include="Bridges\InventoryBridge.cs" />
-    <Compile Include="Bridges\Items\WeaponItemInfo.cs" />
-    <Compile Include="Bridges\SceneBridge.cs" />
-    <Compile Include="Bridges\UIBridge.cs" />
-    <Compile Include="Extensions\ItemDataExtensions.cs" />
-    <Compile Include="Extensions\RecipeExtensions.cs" />
-    <Compile Include="Extensions\StringExtensions.cs" />
-    <Compile Include="Extensions\GameObjectExtensions.cs" />
-    <Content Include=".gitignore" />
-    <Compile Include="Bridges\Items\ItemInfo.cs" />
-    <Compile Include="HierarchicalDictionary.cs" />
-    <Compile Include="Managers\AssetManager.cs" />
-    <Compile Include="Managers\LogManager.cs" />
-    <Compile Include="Bridges\TerminalBridge.cs" />
-    <Compile Include="GuardianType.cs" />
-    <Compile Include="Bridges\PlayerBridge.cs" />
-    <Compile Include="EldenUI_Plugin.cs" />
-    <Compile Include="Managers\ConfigurationManager.cs" />
-    <Compile Include="Managers\SceneManager.cs" />
-    <Compile Include="Managers\UIManager.cs" />
-    <Compile Include="Attributes\OnUpdateAttribute.cs" />
-    <Compile Include="ProgramConfiguration.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="SceneNames.cs" />
-    <Compile Include="TemplateLogic\GUINode.cs" />
-    <Compile Include="TemplateLogic\NodeTypes\ButtonNode.cs" />
-    <Compile Include="TemplateLogic\NodeTypes\CanvasNode.cs" />
-    <Compile Include="TemplateLogic\NodeTypes\ContainerNode.cs" />
-    <Compile Include="TemplateLogic\NodeTypes\GenericNode.cs" />
-    <Compile Include="TemplateLogic\NodeTypes\ImageNode.cs" />
-    <Compile Include="TemplateLogic\NodeTypes\InsertNode.cs" />
-    <Compile Include="TemplateLogic\NodeTypes\TextNode.cs" />
-    <Compile Include="TemplateLogic\TemplateManager.cs" />
-    <Compile Include="TemplateLogic\TemplateVariables.cs" />
+    <Reference Include="0Harmony" HitPath="Libs/0Harmony.dll" Private="false" />
+    <Reference Include="BepInEx" HitPath="Libs/BepInEx.dll" Private="false" />
+    <Reference Include="assembly_valheim" HitPath="Libs/assembly_valheim.dll" Private="false" />
+    <Reference Include="assembly_guiutils" HitPath="Libs/assembly_guiutils.dll" Private="false" />
+    <Reference Include="assembly_utils" HitPath="Libs/assembly_utils.dll" Private="false" />
+    <Reference Include="netstandard" HitPath="Libs/netstandard.dll" Private="false" />
+    <Reference Include="Unity.TextMeshPro" HitPath="Libs/Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="UnityEngine" HitPath="Libs/UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.AssetBundleModule" HitPath="Libs/UnityEngine.AssetBundleModule.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HitPath="Libs/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.TextCoreFontEngineModule" HitPath="Libs/UnityEngine.TextCoreFontEngineModule.dll" Private="false" />
+    <Reference Include="UnityEngine.TextCoreTextEngineModule" HitPath="Libs/UnityEngine.TextCoreTextEngineModule.dll" Private="false" />
+    <Reference Include="UnityEngine.TextRenderingModule" HitPath="Libs/UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HitPath="Libs/UnityEngine.UI.dll" Private="false" />
+    <Reference Include="UnityEngine.UIModule" HitPath="Libs/UnityEngine.UIModule.dll" Private="false" />
+  </ItemGroup>
+
+  <!-- Embedded Resources -->
+  <ItemGroup>
     <EmbeddedResource Include="Template\ItemSlot.xml" />
     <EmbeddedResource Include="Template\Workbench.xml" />
     <EmbeddedResource Include="Template\Game.xml" />
     <EmbeddedResource Include="Template\MainMenu.xml" />
-  </ItemGroup>
-  <ItemGroup>
     <EmbeddedResource Include="AssetBundles\eldenui" />
-    <None Include="packages.config" />
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <PropertyGroup>
-    <PostBuildEvent>move /Y "C:\Users\Vilém\source\repos\EldenUI\bin\Debug\EldenUI.dll" "C:\Program Files (x86)\Steam\steamapps\common\Valheim\BepInEx\plugins\EldenUI\"</PostBuildEvent>
-  </PropertyGroup>
-  <Import Project="packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets" Condition="Exists('packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" />
-  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
-    <PropertyGroup>
-      <ErrorText>Tenhle projekt odkazuje na balíčky NuGet, které nejsou v tomhle počítači k dispozici. Když je chcete stáhnout, použijte funkci obnovení balíčků NuGet.  Další informace najdete na adrese http://go.microsoft.com/fwlink/?LinkID=322105. Chybějícím souborem je soubor {0}.</ErrorText>
-    </PropertyGroup>
-    <Error Condition="!Exists('packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" Text="$([System.String]::Format('$(ErrorText)', 'packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets'))" />
+
+  <!-- Copy to Valheim plugins directory after being built -->
+  <Target Name="CopyToPlugins" AfterTargets="Build" Condition="Exists('/home/wias/.local/share/Steam/steamapps/common/Valheim/BepInEx/plugins/EldenUI')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="/home/wias/.local/share/Steam/steamapps/common/Valheim/BepInEx/plugins/EldenUI" />
   </Target>
+
 </Project>

@@ -65,19 +65,26 @@ namespace EldenUI {
         private string ToString(int indent) {
             StringBuilder stringBuilder = new StringBuilder();
 
-            foreach(var node in data) {
+            void AddIndent(int indent) {
                 stringBuilder.Append(' ', indent * 4);
+            }
+
+            foreach(var node in data) {
+                AddIndent(indent * 4);
 
                 if (node.Value is HierarchicalDictionary nodeHD) {
                     stringBuilder.AppendLine($"{node.Key} {{");
 
                     stringBuilder.Append(nodeHD.ToString(indent + 1));
 
-                    stringBuilder.Append(' ', indent * 4);
+                    AddIndent(indent * 4);
+                    
                     stringBuilder.AppendLine("}");
                 }
                 else {
                     int keyColumnWidth = (data.Keys.OrderByDescending(key => key.Length).First() ?? "").Length;
+
+                    AddIndent(indent * 4);
 
                     stringBuilder.Append($"[<color=#BC4645>{node.Key}</color>]".PadRight(keyColumnWidth));
                     stringBuilder.Append($" {node.Value}");
