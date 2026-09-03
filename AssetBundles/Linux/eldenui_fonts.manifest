@@ -1,16 +1,16 @@
 ManifestFileVersion: 0
 UnityVersion: 6000.0.61f1
-CRC: 4162611842
+CRC: 1312591334
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: beda5cddec53004a68558914695e9a78
+    Hash: ec027e76c486393f8d98be445e33a01c
   TypeTreeHash:
     serializedVersion: 2
-    Hash: 2bd53a4ba93ddf03552a6ee192da3294
+    Hash: 3a073a3a4f9d01eb357ee21dbd053b8f
   IncrementalBuildHash:
     serializedVersion: 2
-    Hash: fbac5ff09fcce562ef89a910c9516bbb
+    Hash: eb7262738db784482780883636e13353
 HashAppended: 0
 ClassTypes:
 - Class: 21
@@ -22,8 +22,6 @@ ClassTypes:
 - Class: 114
   Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
 - Class: 115
-  Script: {instanceID: 0}
-- Class: 213
   Script: {instanceID: 0}
 SerializeReferenceClassIdentifiers:
 - AssemblyName: Unity.TextMeshPro
@@ -55,28 +53,8 @@ SerializeReferenceClassIdentifiers:
 - AssemblyName: UnityEngine.TextCoreFontEngineModule
   ClassName: UnityEngine.TextCore.LowLevel.GlyphValueRecord
 Assets:
-- Assets/Rectangle1Background.png
-- Assets/Guardians/Fader.png
 - Assets/crimson_text_regular.asset
-- Assets/GS_background.png
-- Assets/HS_bag.png
-- Assets/Rectangle1Overlay.png
+- Assets/fallback.asset
 - Assets/jetbrainsmono_regular.asset
-- Assets/Guardians/Moder.png
-- Assets/missing.png
-- Assets/jetbrainsmono_regular_material.mat
-- Assets/GS_CC.png
-- Assets/Guardians/Queen.png
-- Assets/HS_background.png
-- Assets/BarForeground.png
 - Assets/crimson_text_bold.asset
-- Assets/crimson_text_regular_material.mat
-- Assets/BarForegroundRightEdge.png
-- Assets/Guardians/Eikthyr.png
-- Assets/Guardians/Elder.png
-- Assets/Logo.png
-- Assets/Guardians/Yagluth.png
-- Assets/BarOverlayLeftEdge.png
-- Assets/Guardians/Bonemass.png
-- Assets/crimson_text_bold_material.mat
 Dependencies: []

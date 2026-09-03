@@ -1,9 +1,13 @@
 ManifestFileVersion: 0
 UnityVersion: 6000.0.61f1
-CRC: 2776262741
+CRC: 390013229
 HashAppended: 0
 AssetBundleManifest:
   AssetBundleInfos:
     Info_0:
       Name: eldenui
+      Dependencies:
+        Dependency_0: eldenui_fonts
+    Info_1:
+      Name: eldenui_fonts
       Dependencies: {}

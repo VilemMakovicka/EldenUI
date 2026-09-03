@@ -4,7 +4,6 @@ using HarmonyLib;
 using System.Reflection;
 using UnityEngine;
 using TMPro;
-using System.Text.RegularExpressions;
 using System.Linq;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -22,7 +21,6 @@ namespace EldenUI
         private static List<MethodInfo> s_awakeMethods;
         private static List<MethodInfo> s_bossChangeMethods;
 
-        public static event System.Action OnAwake;
         public static event System.Action OnUpdate;
 
         private void Awake() {

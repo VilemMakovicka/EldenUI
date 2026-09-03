@@ -11,8 +11,7 @@ namespace EldenUI.Templates {
         public static Dictionary<string, object> Variables { get; private set; } = new Dictionary<string, object>();
         public static HierarchicalDictionary Vars = new HierarchicalDictionary {
             ["game"] = new HierarchicalDictionary {
-                ["version"] = "0.221.12",
-                ["logo"] = (Func<Sprite>)(() => AssetManager.GetSprite("Logo"))
+                ["version"] = "0.221.12"
             },
             ["player"] = new HierarchicalDictionary {
                 ["health"] = (Func<float>)(() => PlayerBridge.GetHealth()),
@@ -22,27 +21,26 @@ namespace EldenUI.Templates {
                     ["contents"] = (Func<List<ItemInfo>>)(() => PlayerBridge.GetInventoryContents().AsItemInfoList())
                 }
             },
-            ["fonts"] = new HierarchicalDictionary {
-
-            }
+            ["fonts"] = AssetManager.GetAllFonts().AsHierarchicalDictionary(),
+            ["sprites"] = AssetManager.GetAllSprites().AsHierarchicalDictionary()
         };
 
         [OnUpdate]
         private static void OnUpdate() {
 
-            Variables["player.health"] = PlayerBridge.GetHealth();
+            /*Variables["player.health"] = PlayerBridge.GetHealth();
             Variables["player.stamina"] = PlayerBridge.GetStamina();
             Variables["player.eitr"] = PlayerBridge.GetEitr();
             Variables["player.inventory.contents"] = PlayerBridge.GetInventoryContents();
 
-            Variables["game.logo"] = Managers.AssetManager.Assets.Logo.Value;
+            Variables["game.logo"] = //Managers.AssetManager.Assets.Logo.Value AssetManager.GetSprite("Logo");
             Variables["game.version"] = "ver. 0.221.12";
 
             //Generic Sprite
-            Variables["assets.GS_Background"] = Managers.AssetManager.Assets.GS_Background.Value;
+            Variables["assets.GS_Background"] = //Managers.AssetManager.Assets.GS_Background.Value AssetManager.GetSprite("GS_background");
 
             //Header Sprite
-            Variables["assets.HS_Bag"] = Managers.AssetManager.Assets.HS_Bag.Value;
+            Variables["assets.HS_Bag"] = //Managers.AssetManager.Assets.HS_Bag.Value AssetManager.GetSprite("");
             Variables["assets.HS_Background"] = Managers.AssetManager.Assets.HS_Background.Value;
 
             Variables["actions.template.destroy"] = new UnityEngine.Events.UnityAction(() => {  });
@@ -62,7 +60,7 @@ namespace EldenUI.Templates {
             Variables["workbench.availablerecipes.items"] = CraftingBridge.GetAvailableRecipes().AsItems();
 
             Variables["keybind.workbench.select"] = Managers.AssetManager.Assets.SB_KG_X.Value;
-            Variables["keybind.workbench.back"] = Managers.AssetManager.Assets.SB_KG_Circle.Value;
+            Variables["keybind.workbench.back"] = Managers.AssetManager.Assets.SB_KG_Circle.Value;*/
         }
 
         /// <summary>
@@ -84,8 +82,8 @@ namespace EldenUI.Templates {
 
             return typeof(T) switch {
                 System.Type t when t == typeof(string) => (T)(object)("<Missing text " + identificationPath ?? "null" + ">"),                       //string
-                System.Type t when t == typeof(UnityEngine.Sprite) => (T)(object)Managers.AssetManager.Assets.Missing.Value,              //sprite
-                System.Type t when t == typeof(TMPro.TMP_FontAsset) => (T)(object)Managers.AssetManager.Assets.CrimsonTextFont.Value,     //font
+                System.Type t when t == typeof(Sprite) => (T)(object)AssetManager.GetSprite("fallback"), //Managers.AssetManager.Assets.Missing.Value,              //sprite
+                System.Type t when t == typeof(TMPro.TMP_FontAsset) => (T)(object)AssetManager.GetFont("fallback"), //Managers.AssetManager.Assets.CrimsonTextFont.Value,     //font
                 System.Type t when t == typeof(UnityEngine.Events.UnityAction) => (T)(object)new UnityEngine.Events.UnityAction(() => { Managers.LogManager.LogWarning("This action was not defined! => " + identificationPath ?? "null"); }),
                 _ => default
             };

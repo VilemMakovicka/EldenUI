@@ -1,12 +1,28 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+  <Import Project="Environment.props" Condition="Exists('Environment.props')" />
+
   <PropertyGroup>
-    <TargetFramework>net472</TargetFramework>
-    <LangVersion>8.0</LangVersion>
-    <Nullable>disable</Nullable>
-    <RootNamespace>EldenUI</RootNamespace>
-    <AssemblyName>EldenUI</AssemblyName>
+		<TargetFramework>net472</TargetFramework>
+		<LangVersion>8.0</LangVersion>
+		<Nullable>disable</Nullable>
+		<RootNamespace>EldenUI</RootNamespace>
+		<AssemblyName>EldenUI</AssemblyName>
+		<ModDestinationPath>$(ValheimPluginsPath)/EldenUI</ModDestinationPath>
+		
+		<Version>0</Version>
+		<AssemblyTitle>EldenUI</AssemblyTitle>
+		<Company>VilemMakovicka</Company>
+		<Product>EldenUI</Product>
+		<Copyright>Copyright © 2026</Copyright>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="AssetBundles\Linux\eldenui" />
+    <None Remove="AssetBundles\Linux\eldenui.fonts" />
+    <None Remove="AssetBundles\Windows\eldenui" />
+    <None Remove="AssetBundles\Windows\eldenui.fonts" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="All" />
@@ -15,7 +31,6 @@
     <PackageReference Include="System.Memory" Version="4.6.3" />
     <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.1.2" />
     <PackageReference Include="System.Threading.Tasks.Extensions" Version="4.6.3" />
-    <PackageReference Include="System.ValueTuple" Version="4.6.2" />
     <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.9" />
     <PackageReference Include="System.IO.Pipelines" Version="10.0.9" />
     <PackageReference Include="System.Numerics.Vectors" Version="4.6.1" />
@@ -43,16 +58,47 @@
 
   <!-- Embedded Resources -->
   <ItemGroup>
+    <EmbeddedResource Include="AssetBundles\Linux\eldenui" />
+	<EmbeddedResource Include="AssetBundles\Linux\eldenui_fonts" />
+    <EmbeddedResource Include="AssetBundles\Windows\eldenui" />
+	<EmbeddedResource Include="AssetBundles\Windows\eldenui_fonts" />
     <EmbeddedResource Include="Template\ItemSlot.xml" />
     <EmbeddedResource Include="Template\Workbench.xml" />
     <EmbeddedResource Include="Template\Game.xml" />
     <EmbeddedResource Include="Template\MainMenu.xml" />
-    <EmbeddedResource Include="AssetBundles\eldenui" />
   </ItemGroup>
 
   <!-- Copy to Valheim plugins directory after being built -->
-  <Target Name="CopyToPlugins" AfterTargets="Build" Condition="Exists('/home/wias/.local/share/Steam/steamapps/common/Valheim/BepInEx/plugins/EldenUI')">
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="/home/wias/.local/share/Steam/steamapps/common/Valheim/BepInEx/plugins/EldenUI" />
+  <Target Name="CopyToPlugins" AfterTargets="Build" Condition="Exists('$(ValheimPluginsPath)')">
+    <MakeDir Directories="$(ModDestinationPath)" Condition="!Exists('$(ModDestinationPath)')" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModDestinationPath)" />
+    <Message Text="Successfully copied to $(ModDestinationPath)" Importance="high" />
+  </Target>
+  
+  <!-- Increment build number -->
+  <Target Name="AutoIncrementBuildNumber" BeforeTargets="BeforeBuild">
+    <!-- Read current number from file (defaults to 0 if file doesn't exist) -->
+    <ReadLinesFromFile File="$(MSBuildProjectDirectory)\build.number" ContinueOnError="true">
+      <Output TaskParameter="Lines" ItemName="RawBuildLines" />
+    </ReadLinesFromFile>
+
+    <PropertyGroup>
+      <ExistingNumber>@(RawBuildLines)</ExistingNumber>
+      <BuildNumber Condition="'$(ExistingNumber)' == ''">1</BuildNumber>
+      <BuildNumber Condition="'$(ExistingNumber)' != ''">$([MSBuild]::Add($(ExistingNumber), 1))</BuildNumber>
+
+      <Version>$(BuildNumber)</Version>
+      <FileVersion>$(BuildNumber)</FileVersion>
+    </PropertyGroup>
+
+    <WriteLinesToFile File="$(MSBuildProjectDirectory)\build.number" Lines="$(BuildNumber)" Overwrite="true" />
+
+    <ItemGroup>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+        <_Parameter1>BuildNumber</_Parameter1>
+        <_Parameter2>$(BuildNumber)</_Parameter2>
+      </AssemblyAttribute>
+    </ItemGroup>
   </Target>
 
 </Project>

@@ -11,7 +11,7 @@ using System.Text;
 namespace EldenUI.Managers {
     public class AssetManager {
         public static class Assets {
-            public static AssetEntry<TMP_FontAsset> CrimsonTextFont;
+            /*public static AssetEntry<TMP_FontAsset> CrimsonTextFont;
             public static AssetEntry<TMP_FontAsset> CrimsonTextBoldFont;
             public static AssetEntry<TMP_FontAsset> JetBrainsMonoFont;
 
@@ -39,7 +39,7 @@ namespace EldenUI.Managers {
             public static AssetEntry<Sprite> SB_KG_Square;
             public static AssetEntry<Sprite> SB_KG_X;
             public static AssetEntry<Sprite> SB_KG_Circle;
-            public static AssetEntry<Sprite> SB_KG_Triangle;
+            public static AssetEntry<Sprite> SB_KG_Triangle;*/
 
             public static Dictionary<string, Sprite> Sprites = new Dictionary<string, Sprite>();
             public static Dictionary<string, TMP_FontAsset> Fonts = new Dictionary<string, TMP_FontAsset>();
@@ -69,6 +69,10 @@ namespace EldenUI.Managers {
             return font ?? Assets.Fonts["fallback"];
         }
 
+        public static Dictionary<string, TMP_FontAsset> GetAllFonts() {
+            return Assets.Fonts;
+        }
+
         /// <summary>
         /// Tries getting a sprite from the plugin's loaded assets. If the font isn't found, returns a fallback sprite.
         /// </summary>
@@ -79,30 +83,36 @@ namespace EldenUI.Managers {
             return sprite ?? Assets.Sprites["fallback"];
         }
 
+        public static Dictionary<string, Sprite> GetAllSprites() {
+            return Assets.Sprites;
+        }
+
         [OnAwake]
         public static void LoadAssets() {
-            string resourcePath = "EldenUI.AssetBundles.eldenui"; //To config
             Assembly assembly = Assembly.GetExecutingAssembly();
 
-            using Stream stream = assembly.GetManifestResourceStream(resourcePath);
-            AssetBundle assetBundle = AssetBundle.LoadFromStream(stream);
-            string[] allAssetNames = assetBundle.GetAllAssetNames();
+            foreach(var resourcePath in ProgramConfiguration.AssetBundlePaths) {
+                using Stream stream = assembly.GetManifestResourceStream(resourcePath);
+                AssetBundle assetBundle = AssetBundle.LoadFromStream(stream);
 
-            foreach (string assetName in allAssetNames) {
-                ///A single sprite asset can hold multiple sprites which is why I'm making an array of all "Sub-Assets" 
-                Sprite[] allSpritesInAsset = assetBundle.LoadAssetWithSubAssets<Sprite>(assetName);
-                if (allSpritesInAsset == null) continue;
+                string[] allAssetNames = assetBundle.GetAllAssetNames();
 
-                foreach (var sprite in allSpritesInAsset) {
-                    Assets.Sprites[sprite.name] = sprite;
+                foreach (string assetName in allAssetNames) {
+                    ///A single sprite asset can hold multiple sprites which is why I'm making an array of all "Sub-Assets" 
+                    Sprite[] allSpritesInAsset = assetBundle.LoadAssetWithSubAssets<Sprite>(assetName);
+                    if (allSpritesInAsset == null) continue;
+
+                    foreach (var sprite in allSpritesInAsset) {
+                        Assets.Sprites[sprite.name] = sprite;
+                    }
+                }
+
+                TMP_FontAsset[] allFonts = assetBundle.LoadAllAssets<TMP_FontAsset>();
+                foreach (var font in allFonts) {
+                    Assets.Fonts[font.name] = font;
                 }
             }
-
-            TMP_FontAsset[] allFonts = assetBundle.LoadAllAssets<TMP_FontAsset>();
-            foreach (var font in allFonts) {
-                Assets.Fonts[font.name] = font;
-            }
-
+            /*
             Assets.CrimsonTextFont = new AssetEntry<TMP_FontAsset>(LoadFont(assetBundle, "assets/crimson_text_regular"));
             Assets.CrimsonTextBoldFont = new AssetEntry<TMP_FontAsset>(LoadFont(assetBundle, "assets/crimson_text_bold"));
             Assets.JetBrainsMonoFont = new AssetEntry<TMP_FontAsset>(LoadFont(assetBundle, "assets/jetbrainsmono_regular"));
@@ -136,11 +146,11 @@ namespace EldenUI.Managers {
 
             //Header Sprite
             Assets.HS_Background = new AssetEntry<Sprite>(assetBundle.LoadAsset<Sprite>("assets/HS_background.png"));
-            Assets.HS_Bag = new AssetEntry<Sprite>(assetBundle.LoadAsset<Sprite>("assets/HS_bag.png"));
+            Assets.HS_Bag = new AssetEntry<Sprite>(assetBundle.LoadAsset<Sprite>("assets/HS_bag.png"));*/
         }
 
-        private static TMP_FontAsset LoadFont(AssetBundle bundle, string name) => bundle.LoadAsset<TMP_FontAsset>(name + ".asset");
-
+        /*private static TMP_FontAsset LoadFont(AssetBundle bundle, string name) => bundle.LoadAsset<TMP_FontAsset>(name + ".asset");*/
+        /*
         public static Sprite GetCurrentGuardianIcon() {
             switch (PlayerBridge.GetGuardianType()) {
                 case GuardianType.Eikthyr:
@@ -161,6 +171,6 @@ namespace EldenUI.Managers {
                     LogManager.LogError("Failed to find an icon for this guardian!");
                     return Assets.Guardian_Eikthyr.Value;
             }
-        }
+        }*/
     }
 }

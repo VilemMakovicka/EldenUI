@@ -1,0 +1,49 @@
+ManifestFileVersion: 0
+UnityVersion: 6000.0.61f1
+CRC: 72738832
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 8be3a0cb25b4cea90810dc957dd45e7b
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 8ffd48c6713cd04766010f6b176bbe16
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: a9cf64febdaba3ec3319466482180ca1
+HashAppended: 0
+ClassTypes:
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 213
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Rectangle1Background.png
+- Assets/Guardians/Fader.png
+- Assets/GS_background.png
+- Assets/HS_bag.png
+- Assets/Rectangle1Overlay.png
+- Assets/Guardians/Moder.png
+- Assets/missing.png
+- Assets/jetbrainsmono_regular_material.mat
+- Assets/GS_CC.png
+- Assets/Guardians/Queen.png
+- Assets/HS_background.png
+- Assets/BarForeground.png
+- Assets/crimson_text_regular_material.mat
+- Assets/BarForegroundRightEdge.png
+- Assets/Guardians/Eikthyr.png
+- Assets/Guardians/Elder.png
+- Assets/Logo.png
+- Assets/Guardians/Yagluth.png
+- Assets/fallback.png
+- Assets/BarOverlayLeftEdge.png
+- Assets/Guardians/Bonemass.png
+- Assets/crimson_text_bold_material.mat
+Dependencies:
+- "C:/Users/Vil\xE9m/source/repos/EldenUI/AssetBundles/Windows/eldenui_fonts"

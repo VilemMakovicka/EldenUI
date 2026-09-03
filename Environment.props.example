@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <PropertyGroup>
+    <!-- If you want to have the .dll file automatically copied into your game's folder, rename this file just to "Environment.props" and change this path to your local BepInEx plugins folder -->
+	<!-- For example: <ValheimPluginsPath>C:\Program Files (x86)\Steam\steamapps\common\Valheim\BepInEx\plugins</ValheimPluginsPath> -->
+    <ValheimPluginsPath>examplepath/Valheim/BepInEx/plugins</ValheimPluginsPath>
+  </PropertyGroup>
+</Project>

@@ -1,12 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using UnityEngine;
+using System.Reflection;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace EldenUI {
     public static class ProgramConfiguration {
+        public static string
+            Platform = Application.platform == RuntimePlatform.LinuxPlayer ? "Linux" : "Windows",
+            BuildNumber = Assembly.GetExecutingAssembly().GetCustomAttributes<AssemblyMetadataAttribute>().FirstOrDefault(a => a.Key == "BuildNumber").Value;
+
         public static string[]
-            AssetBundlePaths = { "EldenUI.AssetBundles.eldenui" };
+            AssetBundlePaths = { $"EldenUI.AssetBundles.{Platform}.eldenui", $"EldenUI.AssetBundles.{Platform}.eldenui_fonts" };
     }
 }
