@@ -1,6 +1,4 @@
-﻿using EldenUI.Managers;
-
-namespace EldenUI.Bridges {
+﻿namespace EldenUI.Bridges {
     class SceneBridge {
         public static string CurrentSceneName => UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
         public static Scenes CurrentScene => GetCurrentScene(); //Remove later

@@ -6,7 +6,7 @@ namespace EldenUI.Templates {
         public GenericNode(XElement element) : base(element) { }
         public override void Build(GameObject parent) {
             base.Build(parent);
-            if (nodeType != "generic") Managers.LogManager.LogWarning($"An undefined node <{nodeType}/> was built! If the creation of an generic object was intended please use \"<generic><generic/>\" or \"<generic/>\" to create a generic node.");
+            if (NodeType != "generic") Managers.LogManager.LogWarning($"An undefined node <{NodeType}/> was built! If the creation of an generic object was intended please use \"<generic><generic/>\" or \"<generic/>\" to create a generic node.");
         }
     }
 }

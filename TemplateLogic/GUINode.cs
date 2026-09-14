@@ -2,24 +2,23 @@
 using System.Xml.Linq;
 using System.Linq;
 using UnityEngine;
-using System.Text.RegularExpressions;
-using System;
+using EldenUI.Events;
 
 namespace EldenUI.Templates {
     /// <summary>
     /// This class acts as a base class for all XML nodes for the program to understand => basically turns XML node into an object that is easy to work with in the code.
     /// </summary>
     public abstract class GUINode {
-        public string nodeType { get; }
+        public string NodeType { get; }
         public Dictionary<string, string> Attributes { get; }
         public List<GUINode> Children { get; }
         public string TextContent { get; }
-        public GameObject gameObject { get; private set; }
-        public RectTransform transform { get; private set; }
-        public string Name => Attributes.ContainsKey("name") ? Attributes["name"] : nodeType;
+        public GameObject GameObject { get; private set; }
+        public RectTransform Transform { get; private set; }
+        public string Name => GetAttributeOrNull("name") ?? NodeType;
 
         protected GUINode(XElement element) {
-            nodeType = element.Name.LocalName;
+            NodeType = element.Name.LocalName;
 
             Attributes = element.Attributes()
                                 .ToDictionary(a => a.Name.LocalName, a => a.Value);
@@ -30,7 +29,7 @@ namespace EldenUI.Templates {
 
             TextContent = element.Value;
 
-            EldenUI_Plugin.OnUpdate += Update;
+            EventManager.Update.RegisterMethod(Update);
         }
 
         /// <summary>
@@ -54,83 +53,86 @@ namespace EldenUI.Templates {
         public virtual void Build(GameObject parent = null) {
 
             //basic initialization
-            gameObject = new GameObject(name: Name);
-            transform = gameObject.AddComponent<RectTransform>();
-            if (parent != null) transform.SetParent(parent.transform);
-            transform.anchoredPosition = Vector2.zero;
+            GameObject = new GameObject(name: Name);
+            Transform = GameObject.AddComponent<RectTransform>();
+            if (parent != null) Transform.SetParent(parent.transform);
+            Transform.anchoredPosition = Vector2.zero;
 
 
             //attributes
-            if (Attributes.ContainsKey("size")) transform.sizeDelta = GetAttribute("size").ToVector2();
-            if (Attributes.ContainsKey("offset")) transform.anchoredPosition = GetAttribute("offset").ToVector2();
+            if (Attributes.ContainsKey("size")) Transform.sizeDelta = GetAttributeOrNull("size").ToVector2();
+            if (Attributes.ContainsKey("offset")) Transform.anchoredPosition = GetAttributeOrNull("offset").ToVector2();
 
-            if (Attributes.ContainsKey("align")) switch (GetAttribute("align")) { // anchor
+            if (Attributes.ContainsKey("align")) switch (GetAttributeOrNull("align")) { // anchor
                 case "bottom-right":
-                    transform.anchorMin = new Vector2(1, 0);
-                    transform.anchorMax = new Vector2(1, 0);
-                    transform.pivot = new Vector2(1, 0); break;
+                    Transform.anchorMin = new Vector2(1, 0);
+                    Transform.anchorMax = new Vector2(1, 0);
+                    Transform.pivot = new Vector2(1, 0); break;
                 case "bottom-left":
-                    transform.anchorMin = new Vector2(0, 0);
-                    transform.anchorMax = new Vector2(0, 0);
-                    transform.pivot = new Vector2(0, 0); break;
+                    Transform.anchorMin = new Vector2(0, 0);
+                    Transform.anchorMax = new Vector2(0, 0);
+                    Transform.pivot = new Vector2(0, 0); break;
                 case "top-center":
-                    transform.anchorMin = new Vector2(0.5f, 1);
-                    transform.anchorMax = new Vector2(0.5f, 1);
-                    transform.pivot = new Vector2(0.5f, 1); break;
+                    Transform.anchorMin = new Vector2(0.5f, 1);
+                    Transform.anchorMax = new Vector2(0.5f, 1);
+                    Transform.pivot = new Vector2(0.5f, 1); break;
                 case "fill":
-                    transform.anchorMin = new Vector2(0, 0);
-                    transform.anchorMax = new Vector2(1, 1);
-                    transform.pivot = new Vector2(0.5f, 0.5f);
-                    transform.sizeDelta = new Vector2(0, 0); break;
+                    Transform.anchorMin = new Vector2(0, 0);
+                    Transform.anchorMax = new Vector2(1, 1);
+                    Transform.pivot = new Vector2(0.5f, 0.5f);
+                    Transform.sizeDelta = new Vector2(0, 0); break;
                 case "top-fill":
-                    transform.anchorMin = new Vector2(0, 1);
-                    transform.anchorMax = new Vector2(1, 1);
-                    transform.pivot = new Vector2(0.5f, 1);
-                    transform.sizeDelta = new Vector2(0, transform.sizeDelta.y); break;
+                    Transform.anchorMin = new Vector2(0, 1);
+                    Transform.anchorMax = new Vector2(1, 1);
+                    Transform.pivot = new Vector2(0.5f, 1);
+                    Transform.sizeDelta = new Vector2(0, Transform.sizeDelta.y); break;
                 case "bottom-fill":
-                    transform.anchorMin = new Vector2(0, 0);
-                    transform.anchorMax = new Vector2(1, 0);
-                    transform.pivot = new Vector2(0.5f, 0);
-                    transform.sizeDelta = new Vector2(0, transform.sizeDelta.y); break;
+                    Transform.anchorMin = new Vector2(0, 0);
+                    Transform.anchorMax = new Vector2(1, 0);
+                    Transform.pivot = new Vector2(0.5f, 0);
+                    Transform.sizeDelta = new Vector2(0, Transform.sizeDelta.y); break;
                 case "left-fill":
-                    transform.anchorMin = new Vector2(0, 0);
-                    transform.anchorMax = new Vector2(0, 1);
-                    transform.pivot = new Vector2(0, 0.5f);
-                    transform.sizeDelta = new Vector2(transform.sizeDelta.x, 0); break;
+                    Transform.anchorMin = new Vector2(0, 0);
+                    Transform.anchorMax = new Vector2(0, 1);
+                    Transform.pivot = new Vector2(0, 0.5f);
+                    Transform.sizeDelta = new Vector2(Transform.sizeDelta.x, 0); break;
                 case "right-fill":
-                    transform.anchorMin = new Vector2(1, 0);
-                    transform.anchorMax = new Vector2(1, 1);
-                    transform.pivot = new Vector2(1, 0.5f);
-                    transform.sizeDelta = new Vector2(transform.sizeDelta.x, 0); break;
+                    Transform.anchorMin = new Vector2(1, 0);
+                    Transform.anchorMax = new Vector2(1, 1);
+                    Transform.pivot = new Vector2(1, 0.5f);
+                    Transform.sizeDelta = new Vector2(Transform.sizeDelta.x, 0); break;
                 default:
-                    Managers.LogManager.LogWarning($"Value {GetAttribute("align")} in attribute \"{nodeType}.align\" is not defined! reverting to defaults."); break;
+                    Managers.LogManager.LogWarning($"Value {GetAttributeOrNull("align")} in attribute \"{NodeType}.align\" is not defined! reverting to defaults."); break;
                 }
 
             //children
-            foreach (var child in Children) child.Build(gameObject);
+            foreach (var child in Children) child.Build(GameObject);
         }
 
         /// <summary>
-        /// recursively calls "Object.Destroy(gameObject)" for every GameObject this node tree contains including its root
+        /// recursively calls for destruciton of every GameObject this node tree is a parent of and destroys itself afterwards.
         /// </summary>
         public void Destroy() {
-            foreach (var child in Children) child.Destroy();
-            UnityEngine.Object.Destroy(gameObject);
+            foreach (var child in Children) {
+                child.Destroy();
+            }
+
+            Object.Destroy(GameObject);
         }
 
         /// <summary>
         /// Tries to get value of an attribute associated with the identification string. If the attribute is not defined in this node, returns the string "default"
         /// </summary>
-        /// <param name="id">identification string of the attribute. Example: text-align</param>
+        /// <param name="attributeName">identification string of the attribute. Example: text-align</param>
         /// <returns>Attribute value</returns>
-        public string GetAttribute(string id) {
-            if (Attributes.ContainsKey(id)) return Attributes[id];
-            else return null;
+        public string GetAttributeOrNull(string attributeName) {
+            Attributes.TryGetValue(attributeName, out string value);
+            return value;
         }
 
         public void LogAttributeError(string attributeID) {
             if (!HasAttribute(attributeID)) return;
-            Managers.LogManager.LogError($"Value \"{GetAttribute(attributeID)}\" in attribute \"{nodeType}.{attributeID}\" is not defined!");
+            Managers.LogManager.LogError($"Value \"{GetAttributeOrNull(attributeID)}\" in attribute \"{NodeType}.{attributeID}\" is not defined!");
         }
 
         protected T LogAndFallback<T>(T fallbackValue, string attributeName) {

@@ -1,16 +1,18 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using EldenUI.Attributes;
+using EldenUI.Events;
 
 namespace EldenUI.Managers {
     public static class SceneManager {
-        private static UnityEngine.SceneManagement.Scene m_lastFrameScene;
+        private static string m_lastFrameScene;
         private static List<MethodInfo> s_SceneChangedMethods;
 
         [OnAwake]
         private static void Initialize() {
-            m_lastFrameScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            m_lastFrameScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
 
             s_SceneChangedMethods = Assembly.GetExecutingAssembly()
                 .GetTypes()
@@ -26,11 +28,19 @@ namespace EldenUI.Managers {
         /// </summary>
         [OnUpdate]
         private static void TrackSceneChanges() {
-            UnityEngine.SceneManagement.Scene currentScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            var currentScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
 
-            if (currentScene != m_lastFrameScene) {
-                foreach (MethodInfo method in s_SceneChangedMethods)
-                    method.Invoke(null, new object[] { currentScene });
+            if (CinematicsManager.s_instance != null && CinematicsManager.IsPlaying()) {
+                currentScene = SceneNames.Cinematic;
+            }
+
+            try {
+                if (currentScene != m_lastFrameScene) {
+                    EventManager.SceneChanged.Trigger(currentScene);
+                }
+            }
+            catch (Exception ex) {
+                LogManager.LogError(ex.Message);
             }
 
             m_lastFrameScene = currentScene;

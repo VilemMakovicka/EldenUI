@@ -1,8 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace EldenUI.Bridges {
     public static class CraftingBridge {
@@ -12,11 +9,12 @@ namespace EldenUI.Bridges {
                 return new List<Recipe>();
             }
 
-            List<Recipe> output = new List<Recipe>();
+            List<Recipe> output = new();
             PlayerBridge.GetPlayer().GetAvailableRecipes(ref output);
             return output;
         }
 
+        /// <returns>The first recipe in the available recipes list. If no recipes are available returns null.</returns>
         public static Recipe GetFirstAvailableRecipe() {
             List<Recipe> availableRecipes = GetAvailableRecipes();
 

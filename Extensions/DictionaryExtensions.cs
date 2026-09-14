@@ -1,19 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace EldenUI {
     public static class DictionaryExtensions {
         public static HierarchicalDictionary AsHierarchicalDictionary<T>(this Dictionary<string, T> dictionary) {
-            var hd = new HierarchicalDictionary();
-
-            foreach(var kpv in dictionary) {
-                hd[kpv.Key] = kpv.Value;
+            HierarchicalDictionary hd = new();
+            foreach (var (key, value) in dictionary){
+                hd[key] = value;
             }
-
             return hd;
+        }
+
+        public static void ForEach<TKey, TValue>(this Dictionary<TKey, TValue> dictionary, Action<KeyValuePair<TKey, TValue>> action) {
+            dictionary.ForEach(kvp => action(kvp));
         }
     }
 }

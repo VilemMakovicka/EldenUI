@@ -11,11 +11,11 @@ namespace EldenUI.Templates {
         public override void Build(GameObject parent) {
             base.Build(parent);
 
-            CanvasComponent = gameObject.AddComponent<Canvas>();
+            CanvasComponent = GameObject.AddComponent<Canvas>();
             CanvasComponent.renderMode = RenderMode.ScreenSpaceOverlay;
 
-            CanvasScalerComponent = gameObject.AddComponent<UnityEngine.UI.CanvasScaler>();
-            gameObject.AddComponent<UnityEngine.UI.GraphicRaycaster>();
+            CanvasScalerComponent = GameObject.AddComponent<UnityEngine.UI.CanvasScaler>();
+            GameObject.AddComponent<UnityEngine.UI.GraphicRaycaster>();
 
             CanvasScalerComponent.scaleFactor = PlatformPrefs.GetFloat("GuiScale", defaultValue: 1);
         }

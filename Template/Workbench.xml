@@ -1,10 +1,10 @@
 ﻿<canvas name="Workbench.xml">
-    <image align="fill" name="background image" source="{assets.GS_Background}"/>
+    <image align="fill" name="background image" source="{sprites.GS_background}"/>
     <container align="top-fill" name="header" size="0, 110" offset="0, -30">
         <image align="left-fill" source="{assets.HS_Background}" size="1000, 0"/>
         <container type="horizontal" spacing="20" align="left-fill" offset="125, 0">
             <image source="{assets.HS_Bag}" size="75" offset="-10, 0"/>
-            <text text-align="left" color="#CCCCCC" font="{assets.F_crimson_bold}" font-size="55" wrap="none">{workbench.title}</text>
+            <text text-align="left" color="#CCCCCC" font="{fonts.crimson_text_bold}" font-size="55" wrap="none">{workbench.title}</text>
         </container>
     </container>
     <container type="horizontal" align="fill" spacing="150">
@@ -12,7 +12,7 @@
             <text>itemgrid</text>
         </container>
         <container size="700, 1000" type="vertical" expand-width="true" align-content="top-left">
-            <text align="top-fill" text-align="top-left" color="#CCCCCC" font="{assets.F_crimson_bold}" font-size="45">{workbench.selecteditem.name}</text>
+            <text align="top-fill" text-align="top-left" color="#CCCCCC" font="{fonts.crimson_text_bold}" font-size="45">{workbench.selecteditem.name}</text>
             <text align="top-fill" text-align="top-left" color="#9C9C9C" size="0, 800">{workbench.selecteditem.description}</text>
             <text align="top-fill" text-align="top-left" color="#9C9C9C">Required items</text>
         </container>

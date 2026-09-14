@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using BepInEx;
 using HarmonyLib;
 using System.Reflection;
@@ -9,6 +10,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using EldenUI.Managers;
 using EldenUI.Attributes;
+using EldenUI.Events;
 
 namespace EldenUI
 {
@@ -17,120 +19,48 @@ namespace EldenUI
     public class EldenUI_Plugin : BaseUnityPlugin {
         private readonly Harmony harmony = new Harmony("VilemMakovicka.EldenUI");
 
-        private static List<MethodInfo> s_updateMethods;
-        private static List<MethodInfo> s_awakeMethods;
-        private static List<MethodInfo> s_bossChangeMethods;
-
-        public static event System.Action OnUpdate;
-
         private void Awake() {
             LogManager.Initialize(Logger);
 
             harmony.PatchAll();
 
-            s_updateMethods = Assembly.GetExecutingAssembly()
-                .GetTypes()
-                .SelectMany(t => t.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic))
-                .Where(m => m.GetCustomAttribute<OnUpdateAttribute>() != null)
-                .ToList();
-
-            s_awakeMethods = Assembly.GetExecutingAssembly()
-                .GetTypes()
-                .SelectMany(t => t.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic))
-                .Where(m => m.GetCustomAttribute<OnAwakeAttribute>() != null)
-                .ToList();
-
-            s_bossChangeMethods = Assembly.GetExecutingAssembly()
-               .GetTypes()
-               .SelectMany(t => t.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic))
-               .Where(m => m.GetCustomAttribute<OnActiveBossChangedAttribute>() != null)
-               .ToList();
-
-            foreach (var method in s_awakeMethods)
-                method.Invoke(null, null);
-        }
-
-        public static void SubscribeUpdate(System.Action listener) {
-            OnUpdate += listener;
-        }
-
-        public static void UnsubscribeUpdate(System.Action listener) {
-            OnUpdate += listener;
-        }
-
-        Character lastFrameBoss;
-        private void Update() {
-            OnUpdate?.Invoke();
-            foreach (var method in s_updateMethods) {
-                method.Invoke(null, null);
-            }
+            EventManager.SceneChanged.RegisterMethods(GetStaticMethodsByAttribute<OnSceneChangedAttribute>());
+            EventManager.Update.RegisterMethods(GetStaticMethodsByAttribute<OnUpdateAttribute>());
+            EventManager.Awake.RegisterMethods(GetStaticMethodsByAttribute<OnAwakeAttribute>());
 
             try {
-                if (EnemyHud.instance != null) {
-                    Character currentBoss = EnemyHud.instance.GetActiveBoss();
-                    if (lastFrameBoss == null || lastFrameBoss != currentBoss) {
-                        foreach (var method in s_bossChangeMethods) {
-                            method.Invoke(null, new object[] { currentBoss });
-                        }
-                        lastFrameBoss = currentBoss;
-                    }
-                }
-            }
-            catch {
-                LogManager.LogError("Failed to call events listening to Boss information");
+                EventManager.Awake.Trigger();
+            } catch (Exception ex) {
+                LogManager.LogError($"Error trying to trigger all awake methods! => {ex.Message}");
             }
         }
 
-        [OnActiveBossChanged]
-        private static void bossUIUpdate(Character boss) {
-            if (boss == null) return;
-            //UIFactory.CreateBossBar(out BossBarUIElement asfhsdnglnsgjnlkdjn, boss.GetHoverName(), () => boss.GetHealthPercentage());
+        private List<MethodInfo> GetStaticMethodsByAttribute<T>() where T : Attribute {
+            return Assembly.GetExecutingAssembly()
+                .GetTypes()
+                .SelectMany(t => t.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic))
+                .Where(m => m.GetCustomAttribute<T>() != null)
+                .ToList();
+        }
+
+        private void Update() {
+            EventManager.Update.Trigger();
         }
 
         [OnSceneChanged]
-        private static void AlterMainMenuGUI(Scene scene) {
-            if(scene.name != SceneNames.MainMenu) return;
+        private static void AlterMainMenuGUI(string sceneName) {
+            if(sceneName != SceneNames.MainMenu) return;
 
-            Managers.UIManager.DisableVanillaHUD();
-            //Templates.TemplateManager.BuildTemplate("Template.MainMenu.xml");
+            UIManager.DisableVanillaHUD();
             Templates.TemplateManager.BuildTemplate("Workbench.xml");
         }
 
         [OnSceneChanged]
-        private static void AlterGameGUI(Scene scene) {
-            if (scene.name != SceneNames.Game) return;
+        private static void AlterGameGUI(string sceneName) {
+            if (sceneName != SceneNames.Game) return;
 
-            Managers.UIManager.DisableVanillaHUD();
+            UIManager.DisableVanillaHUD();
             Templates.TemplateManager.BuildTemplate("Game.xml");
-
-            /*
-            GameObject HudRootElement = UIManager.GetRootObject();
-            HudRootElement.transform.Find("crosshair").gameObject.SetActive(false);
-
-            GameObject TopLeftRootElement = new GameObject("Top left");
-            RectTransform TopLeftRootElementRectTransform = TopLeftRootElement.AddComponent<RectTransform>();
-            TopLeftRootElementRectTransform.transform.SetParent(HudRootElement.transform);
-            TopLeftRootElementRectTransform.anchorMin = new Vector2(0.0f, 0.0f);
-            TopLeftRootElementRectTransform.anchorMax = new Vector2(1.0f, 1.0f);
-            TopLeftRootElementRectTransform.pivot = new Vector2(0.5f, 0.5f);
-            TopLeftRootElementRectTransform.anchoredPosition = new Vector2(0.0f, 0.0f);
-            TopLeftRootElementRectTransform.offsetMin = new Vector2(0.0f, 0.0f);
-            TopLeftRootElementRectTransform.offsetMax = new Vector2(0.0f, 0.0f);
-
-            
-            GameObject mapObject = GameObject.Find("MiniMap").transform.Find("large").gameObject;
-            RectTransform mapTransform = mapObject.GetComponent<RectTransform>();
-            mapTransform.offsetMax = Vector2.zero;
-            mapTransform.offsetMin = Vector2.zero;
-
-            GameObject mapTextureObject = mapObject.transform.Find("map").gameObject;
-            RectTransform mapTextureTransform = mapObject.GetComponent<RectTransform>();
-            mapTextureTransform.offsetMin = Vector2.zero;
-            mapTextureTransform.offsetMax = Vector2.zero;
-            
-            mapTransform.SetAsLastSibling();
-
-            PlayerResourceBarList.Create(TopLeftRootElement);*/
         }
 
         [HarmonyPatch(typeof(Hud), "UpdateGuardianPower")]

@@ -1,31 +1,26 @@
-﻿using System.Collections.Generic;
-using System.Xml.Linq;
-using System.Linq;
+﻿using System.Xml.Linq;
 using UnityEngine;
 using System.Text.RegularExpressions;
-using System;
+using UnityEngine.UI;
 
 namespace EldenUI.Templates {
     public class ButtonNode : GUINode {
-        protected UnityEngine.UI.Button ButtonComponent;
-        protected UnityEngine.UI.Image ImageComponent;
-
         public string Text => TextContent;
+        protected Button ButtonComponent;
+        protected Image ImageComponent;
 
         public ButtonNode(XElement element) : base(element) { }
         public override void Build(GameObject parent) {
             base.Build(parent);
 
-            ImageComponent = gameObject.AddComponent<UnityEngine.UI.Image>();
-            ButtonComponent = gameObject.AddComponent<UnityEngine.UI.Button>();
-
+            ImageComponent = GameObject.AddComponent<Image>();
+            ButtonComponent = GameObject.AddComponent<Button>();
             ButtonComponent.targetGraphic = ImageComponent;
-            //attributes
 
-            string[] actions = GetAttribute("on-click").Split(';');
+            string[] actions = GetAttributeOrNull("on-click").Split(';');
             foreach (string action in actions) {
-                string actionID = Regex.Replace(action.Replace(" ", ""), @"\(.+\)", String.Empty);
-                string[] parameters = Regex.Replace(action.Replace(" ", "").Replace(")", ""), @".+\(", String.Empty).Split(',');
+                string actionID = Regex.Replace(action.Replace(" ", ""), @"\(.+\)", string.Empty);
+                string[] parameters = Regex.Replace(action.Replace(" ", "").Replace(")", ""), @".+\(", string.Empty).Split(',');
 
                 ButtonComponent.onClick.AddListener(TemplateVariables.GetVariableOrDefault<UnityEngine.Events.UnityAction>(action));
             }

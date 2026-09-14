@@ -5,11 +5,11 @@ namespace EldenUI.Templates {
     public class ContainerNode : GUINode {
         public UnityEngine.UI.LayoutGroup Layout;
 
-        public string Type => GetAttribute("type");
-        public bool ExpandWidth => GetAttribute("expand-width") == "true" || GetAttribute("expand") == "true";
-        public bool ExpandHeight => GetAttribute("expand-height") == "true" || GetAttribute("expand") == "true";
-        public float Spacing => float.Parse(GetAttribute("spacing") ?? "0");
-        public TextAnchor AlignContent => GetAttribute("align-content") switch {
+        public string Type => GetAttributeOrNull("type");
+        public bool ExpandWidth => GetAttributeOrNull("expand-width") == "true" || GetAttributeOrNull("expand") == "true";
+        public bool ExpandHeight => GetAttributeOrNull("expand-height") == "true" || GetAttributeOrNull("expand") == "true";
+        public float Spacing => float.Parse(GetAttributeOrNull("spacing") ?? "0");
+        public TextAnchor AlignContent => GetAttributeOrNull("align-content") switch {
             "top-left" => TextAnchor.UpperLeft,
             "top-center" => TextAnchor.UpperCenter,
             "top-right" => TextAnchor.UpperRight,
@@ -34,9 +34,9 @@ namespace EldenUI.Templates {
 
         private UnityEngine.UI.LayoutGroup CreateLayout(string type) {
             return Type switch {
-                "vertical" => gameObject.AddComponent<UnityEngine.UI.VerticalLayoutGroup>(),
-                "horizontal" => gameObject.AddComponent<UnityEngine.UI.HorizontalLayoutGroup>(),
-                "grid" => gameObject.AddComponent<UnityEngine.UI.GridLayoutGroup>(),
+                "vertical" => GameObject.AddComponent<UnityEngine.UI.VerticalLayoutGroup>(),
+                "horizontal" => GameObject.AddComponent<UnityEngine.UI.HorizontalLayoutGroup>(),
+                "grid" => GameObject.AddComponent<UnityEngine.UI.GridLayoutGroup>(),
                 null => null,
                 _ => LogAndFallback<UnityEngine.UI.LayoutGroup>(fallbackValue: null, attributeName: "type")
             };

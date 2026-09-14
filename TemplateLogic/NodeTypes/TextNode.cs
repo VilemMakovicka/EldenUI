@@ -5,24 +5,23 @@ using TMPro;
 namespace EldenUI.Templates {
     public class TextNode : GUINode {
         protected TextMeshProUGUI textComponent;
-
-        public string Text => TextContent.Contains("{") && TextContent.Contains("}") ? TemplateVariables.GetVariableOrDefault<string>(TextContent)  : TextContent;
-        public TextWrappingModes Wrap => GetAttribute("wrap") switch {
+        public string Text => TemplateVariables.GetVariableOrDefault<string>(TextContent);
+        public TextWrappingModes Wrap => GetAttributeOrNull("wrap") switch {
             "none"   => TextWrappingModes.NoWrap,
             "normal" => TextWrappingModes.Normal,
             null     => TextWrappingModes.Normal,
             _ => LogAndFallback(TextWrappingModes.Normal, "wrap")
         };
-        public TMP_FontAsset Font => TemplateVariables.GetVariableOrDefault<TMPro.TMP_FontAsset>(GetAttribute("font"));
+        public TMP_FontAsset Font => TemplateVariables.GetVariableOrDefault<TMP_FontAsset>(GetAttributeOrNull("font"));
         public float FontSize {
             get {
                 float defaultFontSize = 36;
                 if (!HasAttribute("font-size")) return defaultFontSize;
-                if (float.TryParse(GetAttribute("font-size"), out float value)) return value;
+                if (float.TryParse(GetAttributeOrNull("font-size"), out float value)) return value;
                 else return LogAndFallback(fallbackValue: defaultFontSize, attributeName: "font-size");
             }
         }
-        public TextAlignmentOptions TextAlign => GetAttribute("text-align") switch {
+        public TextAlignmentOptions TextAlign => GetAttributeOrNull("text-align") switch {
             "right"        => TextAlignmentOptions.Right,
             "left"         => TextAlignmentOptions.Left,
             "top-right"    => TextAlignmentOptions.TopRight,
@@ -39,7 +38,7 @@ namespace EldenUI.Templates {
             get {
                 Color defaultColor = Color.white;
                 if (!HasAttribute("color")) return defaultColor;
-                if (ColorUtility.TryParseHtmlString(GetAttribute("color"), out Color color)) return color;
+                if (ColorUtility.TryParseHtmlString(GetAttributeOrNull("color"), out Color color)) return color;
                 return LogAndFallback(defaultColor, "color");
             }
         }
@@ -48,9 +47,9 @@ namespace EldenUI.Templates {
         public override void Build(GameObject parent) {
             base.Build(parent);
 
-            gameObject.Disable(); // disabling this object before adding a textmeshpro component is necessary as the component in runtime starts looking for fonts that aren't included in the game's files. This prevents that from happening.
+            GameObject.Disable(); // disabling this object before adding a textmeshpro component is necessary as the component in runtime starts looking for fonts that aren't included in the game's files. This prevents that from happening.
 
-            textComponent = gameObject.AddComponent<TextMeshProUGUI>();
+            textComponent = GameObject.AddComponent<TextMeshProUGUI>();
             textComponent.font = Font;
             textComponent.text = Text;
             textComponent.color = TextColor;
@@ -58,7 +57,7 @@ namespace EldenUI.Templates {
             textComponent.alignment = TextAlign;
             textComponent.textWrappingMode = Wrap;
 
-            gameObject.Enable();
+            GameObject.Enable();
         }
 
         public override void Update() {
